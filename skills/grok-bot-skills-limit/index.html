@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Bot Skills Limit: How Many Skills and Routines You Can Use | Skills for Bots</title>
+  <meta name="description" content="What the official Grok Bot docs say about skill and routine limits, what they don’t list, and what to try if a skill won’t save. Checked November 30, 2026.">
+  <link rel="canonical" href="https://skillsforbots.com/skills/grok-bot-skills-limit/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="Grok Bot Skills Limit: How Many Skills and Routines You Can Use | Skills for Bots">
+  <meta property="og:description" content="What the official Grok Bot docs say about skill and routine limits, what they don’t list, and what to try if a skill won’t save. Checked November 30, 2026.">
+  <meta property="og:url" content="https://skillsforbots.com/skills/grok-bot-skills-limit/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Bot Skills Limit: How Many Skills and Routines You Can Use | Skills for Bots">
+  <meta name="twitter:description" content="What the official Grok Bot docs say about skill and routine limits, what they don’t list, and what to try if a skill won’t save. Checked November 30, 2026.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/skills/grok-bot-skills-limit/#article",
+      "headline": "Grok Bot skills limit: how many skills and routines you can use",
+      "description": "What the official Grok Bot docs say about skill and routine limits, what they don’t list, and what to try if a skill won’t save. Checked November 30, 2026.",
+      "url": "https://skillsforbots.com/skills/grok-bot-skills-limit/",
+      "mainEntityOfPage": "https://skillsforbots.com/skills/grok-bot-skills-limit/",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Skills limit",
+          "item": "https://skillsforbots.com/skills/grok-bot-skills-limit/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a Grok Bot skills limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official Grok Bot skills and routines docs I read on November 30, 2026 do not state a current cap on how many private skills you can keep. They do say private skills are one library shared by all your Bots, and that each Bot needs the skill enabled under Private skills. They are clearer about routine limits: 50 routines per Bot, schedules at least five minutes apart, 20 recent run records, and hourly run caps of 300 in total and 200 per routine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did saving a Grok Bot skill fail if I gave it a name and a body?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A misleading error is possible. In October 2026, a Cursor forum reply said a full private library (then described as 100 skills) could fail a save with “A name and a non-empty body are both required,” even when both were present. I could not find a current official count on November 30, 2026. If a save fails, ask the Bot to list your skills, remove ones you no longer use, or add the new steps to an existing skill, then try again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can’t my Bot find a skill I already saved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Private skills are shared, but each Bot still needs the skill turned on. The official docs say to open Connect apps, select the connected count next to the title, and enable it for the current Bot under Private skills. That is an enablement issue, not necessarily a cap. See my troubleshooting guide if it still does not load."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there limits inside a SKILL.md file itself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in the Agent Skills format. The official specification says name can be at most 64 characters and description at most 1,024 characters. It also suggests keeping the main SKILL.md under 500 lines and moving long reference material into separate files. Those are format limits, not Grok Bot account caps."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › Skills limit</p>
+    <h1>Grok Bot skills limit: how many skills and routines you can use</h1>
+    <p class="lede">The official docs are clearer about routine caps than about how many private skills you can keep. I read them on November 30, 2026. Here’s what’s documented, what isn’t, and what I try if a save fails.</p>
+    <p class="updated">Last updated: <time datetime="2026-11-30">November 30, 2026</time></p>
+  </header>
+  <main>
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#short">The short answer</a></li>
+        <li><a href="#official">What the official docs say today</a></li>
+        <li><a href="#private">What the official docs do not list</a></li>
+        <li><a href="#file">Limits inside the SKILL.md file</a></li>
+        <li><a href="#try">What I try if I hit a wall</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#related">Related</a></li>
+      </ol>
+    </nav>
+    <h2 id="short">The short answer</h2>
+    <p>People search for a “Grok Bot skills limit,” and it is a fair question. I read the official Grok Bot skills and routines docs on November 30, 2026.</p>
+    <p>Those docs are clear about <strong>routine</strong> caps. They are not clear about a current cap on how many <strong>private skills</strong> you can keep. They do say private skills are one library shared by all your Bots, and that a Bot will not use a private skill until you enable it for that Bot.</p>
+    <p>So if a skill “hit a limit,” first check whether the Bot can see it, whether a save actually failed, and whether you are looking at a routine cap instead. I walk through load failures in <a href="/install/why-skill-isnt-loading/">why your Grok Bot skill isn’t loading</a>.</p>
+
+    <h2 id="official">What the official docs say today</h2>
+    <p>From the skills and routines page, read on November 30, 2026:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Topic</th><th>What the official docs state</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Private skills</th>
+            <td>One library shared by all your Bots. Each Bot needs the skill enabled under Private skills (Connect apps, then the connected count next to the title).</td>
+          </tr>
+          <tr>
+            <th>Per-Bot skills</th>
+            <td>If you are on a team, you can ask a Bot to save a skill just for itself. If you later share that Bot, the skill is shared with it.</td>
+          </tr>
+          <tr>
+            <th>Publishing a skill</th>
+            <td>A skill needs a description before you can publish it to a team. Teammates and their Bots use the description to decide when it applies.</td>
+          </tr>
+          <tr>
+            <th>Routines per Bot</th>
+            <td>A Bot can own up to 50 routines.</td>
+          </tr>
+          <tr>
+            <th>Run history</th>
+            <td>The app keeps the 20 most recent run records for each routine.</td>
+          </tr>
+          <tr>
+            <th>Schedule spacing</th>
+            <td>Routine schedules must be at least five minutes apart.</td>
+          </tr>
+          <tr>
+            <th>Hourly routine runs</th>
+            <td>All of your routines together can run up to 300 times an hour, and each routine up to 200 times an hour. A run past either limit fails with <code>Automation run rate limit exceeded</code> and is not retried automatically.</td>
+          </tr>
+          <tr>
+            <th>Usage</th>
+            <td>Each routine run spends usage, including Test. A routine that never runs does not.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I cover how to stay inside the routine caps, and how to set a routine up, in <a href="/routines/how-to-set-up-grok-bot-routines/">how to set up Grok Bot routines</a>.</p>
+
+    <h2 id="private">What the official docs do not list</h2>
+    <p>On November 30, 2026, that official page did <strong>not</strong> state a number for how many private skills the shared library can hold. I am not going to invent one.</p>
+    <p>There is some history worth knowing, with a clear label. On October 25, 2026, a Cursor forum reply about a failed skill save said the shared library held up to 100 skills, and that once it was full, a new save could fail with “A name and a non-empty body are both required,” even when both were present. The suggested fix was to list your skills, delete ones you no longer use, or add the new steps to an existing skill. Updating a skill that already existed still worked.</p>
+    <p>Later unofficial writeups said library skills past that older cap could load, search, and save. I could not confirm a current official number in the docs I read today. If your save fails with a message that does not match what you entered, treat a full or stuck library as one possible cause, and check the vendor docs again before you rely on any particular count.</p>
+    <p>Packaged skills you install from Connect apps are separate from the private library you save yourself. The official page I read does not list a packaged-skill cap either, so I am not stating one.</p>
+
+    <h2 id="file">Limits inside the SKILL.md file</h2>
+    <p>These are format limits from the Agent Skills specification, not Grok Bot account caps, but they matter when a skill will not validate or publish:</p>
+    <ul>
+      <li><code>name</code>: required, at most 64 characters, lowercase letters, numbers, and hyphens only, matching the folder name.</li>
+      <li><code>description</code>: required, at most 1,024 characters. It should say what the skill does and when to use it. A skill needs a description before you can publish it in Grok Bot.</li>
+      <li>The spec suggests keeping the main <code>SKILL.md</code> under 500 lines and moving long reference material into separate files, because the full file is loaded when the skill is used.</li>
+    </ul>
+    <p>My <a href="/tools/skill-md-checker/">SKILL.md checker</a> will flag format problems in your browser. Nothing is uploaded. The <a href="/skill-md/template/">annotated template</a> shows a file that stays inside these limits.</p>
+
+    <h2 id="try">What I try if I hit a wall</h2>
+    <ol>
+      <li>Ask the Bot to list the saved skills and say whether the new one is there.</li>
+      <li>If a save failed, remove skills I no longer use, or fold the new steps into a related skill, then try again.</li>
+      <li>Enable the skill for this Bot under Private skills, even if another Bot already has it.</li>
+      <li>Ask for the skill by name, and check that the description says when to use it.</li>
+      <li>If the problem is a routine that will not start, check the 50-routine cap, the five-minute spacing, the hourly run caps, and whether the routine is paused.</li>
+    </ol>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Is there a Grok Bot skills limit?</h3>
+    <p>The official Grok Bot skills and routines docs I read on November 30, 2026 do not state a current cap on how many private skills you can keep. They do say private skills are one library shared by all your Bots, and that each Bot needs the skill enabled under Private skills. They are clearer about routine limits: 50 routines per Bot, schedules at least five minutes apart, 20 recent run records, and hourly run caps of 300 in total and 200 per routine.</p>
+    <h3>Why did saving a Grok Bot skill fail if I gave it a name and a body?</h3>
+    <p>A misleading error is possible. In October 2026, a Cursor forum reply said a full private library (then described as 100 skills) could fail a save with “A name and a non-empty body are both required,” even when both were present. I could not find a current official count on November 30, 2026. If a save fails, ask the Bot to list your skills, remove ones you no longer use, or add the new steps to an existing skill, then try again.</p>
+    <h3>Why can’t my Bot find a skill I already saved?</h3>
+    <p>Private skills are shared, but each Bot still needs the skill turned on. The official docs say to open Connect apps, select the connected count next to the title, and enable it for the current Bot under Private skills. That is an enablement issue, not necessarily a cap. See my <a href="/install/why-skill-isnt-loading/">troubleshooting guide</a> if it still does not load.</p>
+    <h3>Are there limits inside a SKILL.md file itself?</h3>
+    <p>Yes, in the Agent Skills format. The official specification says name can be at most 64 characters and description at most 1,024 characters. It also suggests keeping the main SKILL.md under 500 lines and moving long reference material into separate files. Those are format limits, not Grok Bot account caps.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>I read the official sources on November 30, 2026. The forum thread is from October 25, 2026 and may be out of date. Products change often, so check the vendor page before you rely on a detail.</p>
+    <ul class="sources">
+      <li>Grok Bot docs, skills and routines: <a href="https://docs.x.ai/grok-bot/skills-routines-and-automations">docs.x.ai/grok-bot/skills-routines-and-automations</a></li>
+      <li>Agent Skills specification: <a href="https://agentskills.io/specification">agentskills.io/specification</a></li>
+      <li>Cursor Forum, skill save error and library size (October 25, 2026): <a href="https://forum.cursor.com/t/grok-bot-saving-a-new-skill-fails-with-a-name-and-a-non-empty-body-are-both-required-even-when-both-are-given/176055">forum.cursor.com thread 176055</a></li>
+    </ul>
+
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/install/why-skill-isnt-loading/">Why your Grok Bot skill isn’t loading</a></li>
+      <li><a href="/routines/how-to-set-up-grok-bot-routines/">How to set up Grok Bot routines</a></li>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/install/">Grok Bot skill install hub</a></li>
+      <li><a href="/tools/skill-md-checker/">Free Grok Bot skill checker</a></li>
+      <li><a href="/ai-bot-use-remaining-usage-before-reset/">Use your remaining usage before the limit resets</a></li>
+    </ul>
+
+    <p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
