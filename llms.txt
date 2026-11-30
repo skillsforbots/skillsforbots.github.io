@@ -62,6 +62,8 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 
 - [Grok Bot Skill Install Hub: Save, Teach, Paste, Enable, Share](https://skillsforbots.com/install/): Every way to add a skill to Grok Bot: save a finished task, teach one, paste a SKILL.md, or add a packaged skill. Then turn it on for a Bot and share it with a team.
 - [How to Install Grok Bot Skills From GitHub (3 Ways)](https://skillsforbots.com/install/grok-bot/): Three ways to install a Grok Bot skill from GitHub: paste the SKILL.md, give the bot the repo link, or copy the folder. Plus how to check it loaded.
+- [Teach a Task in Grok Bot: Turn a 10-Minute Demo Into a Skill](https://skillsforbots.com/install/teach-a-task/): When Teach a task is available, demonstrate a browser workflow for up to ten minutes, review the draft skill, and test it before scheduling it. Official fallback if the control isn’t there.
+- [How to Share or Publish a Grok Bot Skill With Your Team](https://skillsforbots.com/skills/how-to-share-or-publish/): Publish a private skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot.
 
 ## Safety and approvals
 
