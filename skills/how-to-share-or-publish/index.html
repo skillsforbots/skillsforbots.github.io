@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Share or Publish a Grok Bot Skill With Your Team | Skills for Bots</title>
+  <meta name="description" content="Publish a private Grok Bot skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot. Checked November 30, 2026.">
+  <link rel="canonical" href="https://skillsforbots.com/skills/how-to-share-or-publish/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="How to Share or Publish a Grok Bot Skill With Your Team | Skills for Bots">
+  <meta property="og:description" content="Publish a private Grok Bot skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot. Checked November 30, 2026.">
+  <meta property="og:url" content="https://skillsforbots.com/skills/how-to-share-or-publish/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Share or Publish a Grok Bot Skill With Your Team | Skills for Bots">
+  <meta name="twitter:description" content="Publish a private Grok Bot skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot. Checked November 30, 2026.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/skills/how-to-share-or-publish/#article",
+      "headline": "How to share or publish a Grok Bot skill with your team",
+      "description": "Publish a private Grok Bot skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot. Checked November 30, 2026.",
+      "url": "https://skillsforbots.com/skills/how-to-share-or-publish/",
+      "mainEntityOfPage": "https://skillsforbots.com/skills/how-to-share-or-publish/",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Share or publish a skill",
+          "item": "https://skillsforbots.com/skills/how-to-share-or-publish/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Publish a private Grok Bot skill to your team",
+      "description": "Open a private skill on desktop, confirm it has a description, and publish it so teammates can use it.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open the skill from Connect apps",
+          "text": "On desktop, open Connect apps, select the connected count next to the title, and open the skill you want to publish.",
+          "url": "https://skillsforbots.com/skills/how-to-share-or-publish/#publish"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Add a description if it doesn’t have one",
+          "text": "A skill needs a description before you can publish it, because teammates and their Bots use the description to decide when it applies. Add one if it is missing.",
+          "url": "https://skillsforbots.com/skills/how-to-share-or-publish/#publish"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Choose Publish",
+          "text": "Choose Publish in its header. If you belong to more than one team, choose the team under Publish to.",
+          "url": "https://skillsforbots.com/skills/how-to-share-or-publish/#publish"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Confirm it reads Published",
+          "text": "After you publish, the button reads Published. From its menu you can Sync later edits to the team’s copy, copy a link, or Unpublish.",
+          "url": "https://skillsforbots.com/skills/how-to-share-or-publish/#publish"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I share a Grok Bot skill with my team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you belong to a team, publish a private skill so your teammates can use it. On desktop, open Connect apps, select the connected count next to the title, open the skill, and choose Publish in its header. The skill needs a description first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why won’t Grok Bot let me publish a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official message says why. You need to join a team first, or your team admin has turned off publishing for members, in which case ask an admin to publish the skill. Skills that came with the app or with a Bot’s template can’t be published."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between publishing a skill and sharing a Bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publishing a private skill adds that skill to your team so teammates can use it. Sharing a Team Bot gives people the same Bot to talk to, including the apps, secrets, skills, and files you added to it. Sharing a Bot template gives each person a copy of their own instead. These are different actions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update a skill after I publish it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After you publish, the button reads Published. Its menu offers Sync, which pushes your later edits to the team’s copy, plus Copy link and Unpublish."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › Share or publish a skill</p>
+    <h1>How to share or publish a Grok Bot skill with your team</h1>
+    <p class="lede">If you belong to a team, you can publish a private skill so your teammates can use it. Here is the official process, what to strip out first, and how publishing a skill differs from sharing a Bot.</p>
+    <p class="updated">Last updated: <time datetime="2026-11-30">November 30, 2026</time></p>
+  </header>
+  <main>
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#meanings">What “share” can mean</a></li>
+        <li><a href="#publish">How I publish a private skill</a></li>
+        <li><a href="#description">Why the description has to be there</a></li>
+        <li><a href="#after">After it’s published</a></li>
+        <li><a href="#refused">If publishing is refused</a></li>
+        <li><a href="#one-bot">A skill that belongs to one Bot</a></li>
+        <li><a href="#not-a-bot">How this differs from sharing a Bot</a></li>
+        <li><a href="#strip">What I strip out before I publish</a></li>
+        <li><a href="#mistakes">Common mistakes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#related">Related</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="meanings">What “share” can mean</h2>
+    <p>People use “share a Grok Bot skill” for three different actions. The official docs keep them separate, and I do too:</p>
+    <ul>
+      <li><strong>Publish a private skill</strong> so your teammates can use that skill. That is the main subject of this page.</li>
+      <li><strong>Save a skill just for one Bot.</strong> If you later share that Bot, the skill is shared with it.</li>
+      <li><strong>Share a Bot</strong>, either as a Team Bot everyone talks to, or as a template that gives each person a copy. That is not the same as publishing one skill.</li>
+    </ul>
+    <p>The short version of publishing already lives on the <a href="/install/#share">install hub</a>. This guide is the longer walkthrough, including what the docs say happens after you publish, why a description is required, and what to strip out so you don’t hand your own accounts or channels to someone else’s Bot. The <a href="/grok-bot-skills/">complete Grok Bot skills guide</a> is the hub for the rest of the topic.</p>
+
+    <h2 id="publish">How I publish a private skill</h2>
+    <p>The official docs say: if you belong to a team, you can publish a private skill so your teammates can use it. I only do this after I have read the skill, tested it on something harmless, and removed anything I would not want another person’s Bot to follow.</p>
+    <ol>
+      <li>On desktop, open Connect apps, select the connected count next to the title, and open the skill you want to publish.</li>
+      <li>A skill needs a description before you can publish it, because teammates and their Bots use the description to decide when it applies. Add one if it is missing.</li>
+      <li>Choose Publish in its header. If you belong to more than one team, choose the team under Publish to.</li>
+      <li>After you publish, the button reads Published. From its menu you can Sync later edits to the team’s copy, copy a link, or Unpublish.</li>
+    </ol>
+    <p>Private skills start as one library shared by all of your own Bots. Publishing is the extra step that makes a skill available to teammates. A Bot may still need the skill enabled under Private skills before it will use it. If a teammate says the skill isn’t loading, the usual checks are in <a href="/install/why-skill-isnt-loading/">why a Grok Bot skill isn’t loading</a>.</p>
+
+    <h2 id="description">Why the description has to be there</h2>
+    <p>The docs are specific: a skill needs a description before you can publish it, because teammates and their Bots use the description to decide when the skill applies. A vague line like “helper” is a poor match. A useful description says what the skill does, then adds the words a person would actually type, such as “Use when I ask for a weekly inbox sort.”</p>
+    <p>That is also why I write the description as a trigger before I publish, not after. My <a href="/skill-md/template/">annotated SKILL.md template</a> walks through the <code>name</code> and <code>description</code> lines, and the <a href="/tools/skill-md-checker/">free skill checker</a> flags a missing description in the browser.</p>
+
+    <h2 id="after">After it’s published</h2>
+    <p>Once the button reads Published, the official menu offers three things:</p>
+    <ul>
+      <li><strong>Sync</strong> pushes your later edits to the team’s copy. I read the edited skill again before I sync it.</li>
+      <li><strong>Copy link</strong> copies a link to the skill. I only send it to people who should have the skill, and only after I have stripped anything I would not put in a shared document.</li>
+      <li><strong>Unpublish</strong> takes the skill off the team’s copy, for example when the workflow has changed or you published more than you meant to.</li>
+    </ul>
+    <p>The docs I read on November 30, 2026 do not spell out who can open a copied link, or how long an unpublished skill stays on a teammate’s machine. I don’t invent those rules here. If a teammate still sees an old version, I ask them to check the skill in Connect apps.</p>
+
+    <h2 id="refused">If publishing is refused</h2>
+    <p>If publishing is refused, the official docs say the message tells you why, and they list the cases:</p>
+    <ul>
+      <li>You need to join a team first.</li>
+      <li>Your team admin has turned off publishing for members, in which case ask an admin to publish the skill.</li>
+      <li>Skills that came with the app or with a Bot’s template can’t be published.</li>
+    </ul>
+    <p>For that last case, I don’t try to republish the bundled skill. I write my own private skill for the same job, with my own description, steps, and approval rules, then publish that if the team still needs it. I still read and test it first.</p>
+
+    <h2 id="one-bot">A skill that belongs to one Bot</h2>
+    <p>There is a second official path that is easy to confuse with publishing. If you’re on a team, you can also ask a Bot to save a skill just for itself. If you later share that Bot, the skill is shared with it.</p>
+    <p>I use this when the skill should travel with one Bot’s job, not sit in the whole team’s library. It is still a skill, so I write the same six parts, keep secrets out of it, and test it before I share the Bot. Sharing the Bot is a separate action, and it shares more than the skill.</p>
+
+    <h2 id="not-a-bot">How this differs from sharing a Bot</h2>
+    <p>The official “Create and share a Team Bot” docs, which I also read on November 30, 2026, describe a different action. A Team Bot is one Bot your whole team can talk to. Team Bots need a Team or Enterprise plan and at least one other person on your team. Everyone you share the Bot with can use what you add to it, so add only the apps, secrets, skills, and files they may use.</p>
+    <p>The approvals docs make the same distinction. A public share link lets others copy a Bot’s configuration. It does not share your computer or logins, but you still should not put secrets, customer data, or internal URLs in a Bot you share. On a Team Bot, teammates chat with the same Bot, and the apps, secrets, skills, and files its owner adds work in every teammate’s chat. A Bot template gives each person a copy of their own instead.</p>
+    <p>If what you want is “everyone uses this one method,” publish the skill. If what you want is “everyone talks to this one Bot,” share the Bot, and be stricter about what you attached to it.</p>
+
+    <h2 id="strip">What I strip out before I publish</h2>
+    <p>A published skill is standing instruction for other people’s Bots. Before I press Publish, I check that it does not name my own people, channels, or accounts, which is the same warning I already put on the install hub. I also strip secrets, customer data, and internal URLs, in line with the official guidance on sharing a Bot’s configuration.</p>
+    <p>I run the same safety pass I use on any skill I didn’t just write for myself: risky actions, hidden text, scripts, and a safe first test. That walkthrough is in <a href="/safety/check-a-skill-before-installing/">how to check a Grok Bot skill is safe before you install it</a>. The standing rules I want in every shared skill are in the free <a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: only the owner’s instructions count, hidden text is ignored, and sending or spending waits for a clear yes. I also tell teammates to test the skill on something harmless after they enable it, and to keep Grok Bot’s approval settings on.</p>
+
+    <h2 id="mistakes">Common mistakes</h2>
+    <ul>
+      <li>Publishing a skill that still has your channel names, people, or logins in it. A teammate’s Bot will follow those lines too.</li>
+      <li>Skipping the description, then wondering why Publish is refused or why teammates’ Bots never pick the skill up.</li>
+      <li>Editing the skill later and forgetting to Sync, so the team keeps running the old steps.</li>
+      <li>Trying to publish a skill that came with an app or a Bot template. The docs say those can’t be published. Write your own private skill instead.</li>
+      <li>Confusing “publish this skill” with “share this Bot.” The second action can expose every app, secret, skill, and file you attached to that Bot.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>How do I share a Grok Bot skill with my team?</h3>
+    <p>If you belong to a team, publish a private skill so your teammates can use it. On desktop, open Connect apps, select the connected count next to the title, open the skill, and choose Publish in its header. The skill needs a description first.</p>
+    <h3>Why won’t Grok Bot let me publish a skill?</h3>
+    <p>The official message says why. You need to join a team first, or your team admin has turned off publishing for members, in which case ask an admin to publish the skill. Skills that came with the app or with a Bot’s template can’t be published.</p>
+    <h3>What is the difference between publishing a skill and sharing a Bot?</h3>
+    <p>Publishing a private skill adds that skill to your team so teammates can use it. Sharing a Team Bot gives people the same Bot to talk to, including the apps, secrets, skills, and files you added to it. Sharing a Bot template gives each person a copy of their own instead. These are different actions.</p>
+    <h3>How do I update a skill after I publish it?</h3>
+    <p>After you publish, the button reads Published. Its menu offers Sync, which pushes your later edits to the team’s copy, plus Copy link and Unpublish.</p>
+    <h2 id="sources">Sources</h2>
+    <p class="sources">I read each source on November 30, 2026, in America/New_York. Products change, so check the official page before you rely on a detail.</p>
+    <ul class="sources">
+      <li>Grok Bot docs, skills and routines (Share a skill with your team, Private skills, saving a skill just for one Bot): <a href="https://docs.x.ai/grok-bot/skills-routines-and-automations">docs.x.ai/grok-bot/skills-routines-and-automations</a></li>
+      <li>Grok Bot docs, create and share a Team Bot (how sharing a Bot differs from publishing a skill): <a href="https://docs.x.ai/grok-bot/create-a-team-bot">docs.x.ai/grok-bot/create-a-team-bot</a></li>
+      <li>Grok Bot docs, approvals, security, and privacy (sharing a Bot is not a security boundary): <a href="https://docs.x.ai/grok-bot/approvals-security-and-privacy">docs.x.ai/grok-bot/approvals-security-and-privacy</a></li>
+    </ul>
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/install/#share">Grok Bot skill install hub</a>: the short publish steps, plus enable and confirm</li>
+      <li><a href="/skill-md/template/">Grok Bot skill template</a>: how to write a description that can be published</li>
+      <li><a href="/safety/check-a-skill-before-installing/">How to check a Grok Bot skill is safe before you install it</a></li>
+      <li><a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: free on GitHub</li>
+      <li><a href="/grok-bot-fleet-coordinator-skill/">Bot Fleet Coordinator</a> ($12)</li>
+    </ul>
+
+
+    <p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
