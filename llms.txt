@@ -11,6 +11,12 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 - [What are agent skills? A plain-English guide for bot owners](https://skillsforbots.com/agent-skills/): What a SKILL.md skill is, what's inside one, how bots load skills, how skills differ from prompts, routines and MCP, how Grok Bot keeps them, and a five-step safety check before installing one.
 - [Grok Bot Skill Template: Annotated SKILL.md You Can Copy](https://skillsforbots.com/skill-md/template/): A free, annotated SKILL.md template for Grok Bot skills: name and description, when to use it, steps, an ask-before-acting section, and a disclaimer. Copy it and fill the brackets.
 - [Which AI Bots Read SKILL.md (and Where Each One Looks)](https://skillsforbots.com/skill-md/which-bots-support-it/): A compatibility table of tools that document SKILL.md support, the folders they read, and how sure I am of each row.
+- [Grok Bot Skill Examples You Can Copy (5 Everyday Patterns)](https://skillsforbots.com/skills/grok-bot-skill-examples/): Five short SKILL.md examples: a read-only brief, an extract-to-table job, a draft-only helper, a sourced answer, and a skill audit. Checked December 7, 2026.
+
+- [Grok Bot Skill Description: How to Write One That Triggers](https://skillsforbots.com/skills/grok-bot-skill-description/): The description is the line a Bot uses to decide when a skill applies. A four-part formula, five before-and-after rewrites, and a trigger test. Checked December 7, 2026.
+
+- [Grok Bot Skills Glossary: 30 Terms in Plain English](https://skillsforbots.com/skills/grok-bot-skills-glossary/): 30 Grok Bot and SKILL.md terms defined from the official docs and the Agent Skills specification. Checked December 7, 2026.
+
 - [Free Grok Bot Skill Checker: SKILL.md Format and Safety](https://skillsforbots.com/tools/skill-md-checker/): Paste a Grok Bot SKILL.md and check its frontmatter, name, description, length, safety rules, disclaimer, risky wording, hidden text, and links. Runs in your browser. Nothing is uploaded.
 
 ## Free skills
@@ -64,6 +70,7 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 - [How to Install Grok Bot Skills From GitHub (3 Ways)](https://skillsforbots.com/install/grok-bot/): Three ways to install a Grok Bot skill from GitHub: paste the SKILL.md, give the bot the repo link, or copy the folder. Plus how to check it loaded.
 - [Teach a Task in Grok Bot: Turn a 10-Minute Demo Into a Skill](https://skillsforbots.com/install/teach-a-task/): When Teach a task is available, demonstrate a browser workflow for up to ten minutes, review the draft skill, and test it before scheduling it. Official fallback if the control isn’t there.
 - [How to Share or Publish a Grok Bot Skill With Your Team](https://skillsforbots.com/skills/how-to-share-or-publish/): Publish a private skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot.
+- [How to Edit, Update, and Version a Grok Bot Skill](https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/): Keep a master copy, label each version, re-test, and Sync a published skill. The docs describe no skill version history, so this is my method. Checked December 7, 2026.
 
 ## Safety and approvals
 
