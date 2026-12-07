@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Edit, Update, and Version a Grok Bot Skill | Skills for Bots</title>
+  <meta name="description" content="Change a Grok Bot skill without breaking the routines that use it: keep a master copy, label versions, re-test, and Sync a published skill. Checked December 7, 2026.">
+  <link rel="canonical" href="https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="How to Edit, Update, and Version a Grok Bot Skill | Skills for Bots">
+  <meta property="og:description" content="Change a Grok Bot skill without breaking the routines that use it: keep a master copy, label versions, re-test, and Sync a published skill. Checked December 7, 2026.">
+  <meta property="og:url" content="https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Edit, Update, and Version a Grok Bot Skill | Skills for Bots">
+  <meta name="twitter:description" content="Change a Grok Bot skill without breaking the routines that use it: keep a master copy, label versions, re-test, and Sync a published skill. Checked December 7, 2026.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#article",
+      "headline": "How to edit, update, and version a Grok Bot skill",
+      "description": "Change a Grok Bot skill without breaking the routines that use it: keep a master copy, label versions, re-test, and Sync a published skill. Checked December 7, 2026.",
+      "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/",
+      "mainEntityOfPage": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Edit and version a skill",
+          "item": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Edit and version a Grok Bot skill",
+      "description": "Save a master copy, change one thing, label the version, update the saved skill, and re-test before you rely on it.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Save the current text",
+          "text": "Ask the Bot to show the full saved text of the skill and paste it into your master file.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick one change",
+          "text": "Write the change as one sentence, so any failure has one likely cause.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Edit the master copy",
+          "text": "Make the edit, raise the version label, and add one line to the changelog.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Update the saved skill",
+          "text": "Ask the Bot to replace the saved skill with the new text and show you what changed before it saves.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Re-run your test prompts",
+          "text": "In a fresh chat, run a normal request, a near miss, a missing input, and a risky request.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Check the routines",
+          "text": "Open each routine that uses the skill, check its instruction, and run Test if it offers it.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Sync or roll back",
+          "text": "If the skill is published, choose Sync. If it got worse, paste the old master copy back.",
+          "url": "https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/#steps"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Grok Bot keep old versions of a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official docs I read don’t describe a version history for skills. I keep my own master copy outside Grok Bot, with a version label and a short changelog."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update a skill after I’ve published it to my team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Edit the skill, test it, then choose Sync from the Published menu. The docs say Sync pushes your later edits to the team’s copy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a routine use my edited skill straight away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The docs I read don’t say exactly when. After an edit, run Test on the routine, if it offers Test, or ask the Bot to do the same work once in chat with a safe input."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rename a skill when I change it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you have to. A routine’s instruction can name a skill in words, so check each routine that mentions the old name and update it."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › Edit and version a skill</p>
+    <h1>How to edit, update, and version a Grok Bot skill</h1>
+    <p class="lede">The docs don’t describe a version history for skills, so I keep my own. Here is how I change a skill, label the new version, and re-test before any routine depends on it.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-07">December 7, 2026</time></p>
+  </header>
+  <main>
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#short">The short answer</a></li>
+        <li><a href="#docs">What the official docs say about changing a skill</a></li>
+        <li><a href="#master">Keep a master copy outside Grok Bot</a></li>
+        <li><a href="#label">Label each version</a></li>
+        <li><a href="#steps">How I make a change</a></li>
+        <li><a href="#new">Edit it, or write a new skill?</a></li>
+        <li><a href="#team">If the skill is published</a></li>
+        <li><a href="#mistakes">Common mistakes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#related">Related</a></li>
+      </ol>
+    </nav>
+
+
+    <h2 id="short">The short answer</h2>
+    <p>I found no version history for skills in the official Grok Bot docs I read on December 7, 2026. The docs do say what happens when you change one: a published skill’s later edits reach your team’s copy when you choose Sync, and you should re-test after anything the work depends on changes. So I keep my own master copy of every skill, label each version, and re-run the same few test prompts after every edit.</p>
+
+    <h2 id="docs">What the official docs say about changing a skill</h2>
+    <ul>
+      <li>Private skills are one library shared by all your Bots. So when I change one, I assume it changes for every Bot that uses it. That is my reading of the docs, not a quoted line.</li>
+      <li>After you publish a skill to a team, the Published menu offers Sync, which pushes your later edits to the team’s copy. Your edits don’t reach teammates until you do.</li>
+      <li>The docs’ best practices include “Re-test after a website, app, or source format changes.” The approvals docs add: pause a routine when its source system or expected workflow changes.</li>
+      <li>A routine’s instruction can name a skill in words. The docs’ own example says to run the “Daily customer-risk skill.” So I treat a skill’s name as something a routine may depend on.</li>
+      <li>The Grok Bot 1.7.0 release notes, dated December 3, 2026, say a skill name you set by hand stays when the Bot next edits that skill. That tells me the Bot can edit skills, and that your name is kept.</li>
+    </ul>
+    <p>The docs I read don’t say exactly when a routine picks up an edited skill. I don’t guess; I run Test on the routine after an edit. If a skill won’t save or load, <a href="/skills/grok-bot-skills-limit/">Grok Bot skills limit</a> and <a href="/install/why-skill-isnt-loading/">why a skill isn’t loading</a> cover the usual causes.</p>
+
+    <h2 id="master">Keep a master copy outside Grok Bot</h2>
+    <p>The saved skill is a working copy. I keep the master as a plain text file in a folder or a private repository, one file per skill, with no secrets, names, or account details in it. If I need to start from what is saved, I ask the Bot to show the full text of the skill exactly as saved, then I paste that into the master file before I change anything.</p>
+
+    <h2 id="label">Label each version</h2>
+    <p>The Agent Skills specification has an optional <code>metadata</code> field for extra key-value pairs, and its own example uses a <code>version</code> key. I haven’t confirmed that Grok Bot shows or reads it, so I treat it as a label for me, and I also keep a short changelog at the bottom of the file:</p>
+    <pre>metadata:
+  version: "1.1"
+
+## Changelog
+1.1: Added a Not for line. Stops on missing input.
+1.0: First version.</pre>
+    <p>The spec suggests keeping the main file under 500 lines, so a three-line changelog is fine and a diary is not.</p>
+
+    <h2 id="steps">How I make a change</h2>
+    <ol>
+      <li>Ask the Bot to show the full saved text of the skill and paste it into your master file.</li>
+      <li>Write the change as one sentence, so any failure has one likely cause.</li>
+      <li>Make the edit, raise the version label, and add one line to the changelog.</li>
+      <li>Ask the Bot to replace the saved skill with the new text and show you what changed before it saves.</li>
+      <li>In a fresh chat, run a normal request, a near miss, a missing input, and a risky request.</li>
+      <li>Open each routine that uses the skill, check its instruction, and run Test if it offers it.</li>
+      <li>If the skill is published, choose Sync. If it got worse, paste the old master copy back.</li>
+    </ol>
+    <p>For the update step I ask: “Replace the saved skill ‘[name]’ with the text below, and show me what changed before you save.” That wording is mine. The test prompts are the ones I wrote when I first built the skill: one normal request, one near miss, one with a missing input, and one risky request that should stop for approval. My <a href="/skills/grok-bot-skill-description/">description guide</a> explains the near-miss prompt.</p>
+
+    <h2 id="new">Edit it, or write a new skill?</h2>
+    <p>I edit when the job is the same and the wording needs work. I write a new skill when I catch myself adding “and also…” branches, because a skill that does two jobs triggers badly. Don’t rename a skill casually. Search your routines for its name first, then update each routine that mentions it. The <a href="/skills/grok-bot-skill-examples/">skill examples page</a> shows how small a single-job skill can be.</p>
+
+    <h2 id="team">If the skill is published</h2>
+    <p>Edit, test, then choose Sync. Tell teammates what changed, because they are now working from different text than they were yesterday. If a bad edit has already synced, I restore the master copy and Sync again. The menu also offers Unpublish, and my <a href="/skills/how-to-share-or-publish/">publishing guide</a> covers the rest, including what I strip out before I publish.</p>
+
+    <h2 id="mistakes">Common mistakes</h2>
+    <ul>
+      <li>Editing the only copy, then not remembering what it said before.</li>
+      <li>Changing three things at once, so a failure has no clear cause.</li>
+      <li>Skipping the near-miss test, so the skill starts firing on the wrong jobs.</li>
+      <li>Renaming a skill that a routine calls by name.</li>
+      <li>Forgetting to Sync a published skill, so the team keeps the old text.</li>
+    </ul>
+
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Does Grok Bot keep old versions of a skill?</h3>
+    <p>The official docs I read don’t describe a version history for skills. I keep my own master copy outside Grok Bot, with a version label and a short changelog.</p>
+    <h3>How do I update a skill after I’ve published it to my team?</h3>
+    <p>Edit the skill, test it, then choose Sync from the Published menu. The docs say Sync pushes your later edits to the team’s copy.</p>
+    <h3>Will a routine use my edited skill straight away?</h3>
+    <p>The docs I read don’t say exactly when. After an edit, run Test on the routine, if it offers Test, or ask the Bot to do the same work once in chat with a safe input.</p>
+    <h3>Should I rename a skill when I change it?</h3>
+    <p>Only if you have to. A routine’s instruction can name a skill in words, so check each routine that mentions the old name and update it.</p>
+    <h2 id="sources">Sources</h2>
+    <p class="sources">I read each source on December 7, 2026, in America/New_York. Products change, so check the official page before you rely on a detail.</p>
+    <ul class="sources">
+      <li>Grok Bot docs, skills and routines (skills, Private skills, Publish and Sync, Teach a task, Test, best practices): <a href="https://docs.x.ai/grok-bot/skills-routines-and-automations">docs.x.ai/grok-bot/skills-routines-and-automations</a></li>
+      <li>Grok Bot docs, approvals, security, and privacy (Auto Review, Ask first rules, approval cards, take over): <a href="https://docs.x.ai/grok-bot/approvals-security-and-privacy">docs.x.ai/grok-bot/approvals-security-and-privacy</a></li>
+      <li>Grok Bot changelog (release notes for Grok Bot 1.7.0, December 3, 2026): <a href="https://grok.com/product/bot/changelog">grok.com/product/bot/changelog</a></li>
+      <li>Agent Skills specification (SKILL.md format, field limits, optional folders, progressive disclosure): <a href="https://agentskills.io/specification">agentskills.io/specification</a></li>
+    </ul>
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/skills/how-to-share-or-publish/">How to share or publish a Grok Bot skill</a></li>
+      <li><a href="/routines/how-to-set-up-grok-bot-routines/">How to set up Grok Bot routines (with examples)</a></li>
+      <li><a href="/skill-md/template/">Grok Bot skill template</a>: an annotated SKILL.md you can copy</li>
+      <li><a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: free on GitHub</li>
+      <li><a href="/grok-bot-skills-bundle/">Bot Owner Starter Bundle</a> ($19)</li>
+    </ul>
+
+    <p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
