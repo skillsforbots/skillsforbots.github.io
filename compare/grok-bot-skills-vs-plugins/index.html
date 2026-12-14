@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Bot Skills vs Plugins vs Routines vs Apps | Skills for Bots</title>
+  <meta name="description" content="Grok Bot skills vs plugins, apps, routines, and MCP servers: what each one does, where you manage it, and which one you need, checked against the official docs.">
+  <link rel="canonical" href="https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="Grok Bot Skills vs Plugins vs Routines vs Apps | Skills for Bots">
+  <meta property="og:description" content="Grok Bot skills vs plugins, apps, routines, and MCP servers: what each one does, where you manage it, and which one you need, checked against the official docs.">
+  <meta property="og:url" content="https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Bot Skills vs Plugins vs Routines vs Apps | Skills for Bots">
+  <meta name="twitter:description" content="Grok Bot skills vs plugins, apps, routines, and MCP servers: what each one does, where you manage it, and which one you need, checked against the official docs.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#article",
+      "headline": "Grok Bot skills vs plugins vs routines vs apps",
+      "description": "Grok Bot skills vs plugins, apps, routines, and MCP servers: what each one does, where you manage it, and which one you need, checked against the official docs.",
+      "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/",
+      "mainEntityOfPage": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Skills vs plugins",
+          "item": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Combine a skill, an app, and a routine in Grok Bot",
+      "description": "Connect the app, do the job once, save it as a skill, enable it, then add a routine and test it.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Connect the app",
+          "text": "Open Connect apps, add the app, finish Authenticate, and confirm it shows under Installed.",
+          "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Do the job once",
+          "text": "Ask the Bot to do the task in chat with a safe example, and correct it until the result is right.",
+          "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Save it as a skill",
+          "text": "Ask the Bot to save the method as a skill, with the inputs, steps, output format, and what needs approval.",
+          "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Enable it for the Bot",
+          "text": "If the Bot can’t find the skill, enable it for that Bot under Private skills.",
+          "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Add the routine",
+          "text": "Ask the Bot that owns the job to run the skill on a schedule or after an event, then check When to run.",
+          "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Test it",
+          "text": "Use Test if the routine offers it, with safe inputs, and check the first real run.",
+          "url": "https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/#steps"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a Grok Bot plugin the same as an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In practice, yes. The docs use both words for things you install from Connect apps, and a custom connector is saved with a button labeled Add plugin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a plugin include skills?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Connect apps lists supported apps and packaged skills, and the MCP docs say to package reusable instructions as plugin skills."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a skill if I already connected the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the job has a method you want repeated. The app gives the Bot access. The skill tells it the steps, the format, and what needs your approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a routine a kind of skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A skill describes how to do a task. A routine tells one Bot when to run a workflow, on a schedule or after an event."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are apps and skills shared across my Bots?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The docs say a connected app is available to every Bot you run, and private skills are one library shared by all your Bots. Each Bot may still need a private skill enabled."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › Skills vs plugins</p>
+    <h1>Grok Bot skills vs plugins vs routines vs apps</h1>
+    <p class="lede">A skill is the method, an app or plugin is the access, and a routine is the timing. Here is how the four pieces differ in Grok Bot, where each one lives, and how I combine them.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-14">December 14, 2026</time></p>
+  </header>
+  <main>
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#short">The short answer</a></li>
+        <li><a href="#table">Side by side</a></li>
+        <li><a href="#skill">What a skill is</a></li>
+        <li><a href="#apps">Apps and plugins</a></li>
+        <li><a href="#mcp">Where MCP servers fit</a></li>
+        <li><a href="#packaged">Skills that come with a plugin</a></li>
+        <li><a href="#routines">Routines: the when</a></li>
+        <li><a href="#which">Which one do I need?</a></li>
+        <li><a href="#steps">How I put them together</a></li>
+        <li><a href="#mistakes">Common mistakes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#related">Related</a></li>
+      </ol>
+    </nav>
+
+
+    <h2 id="short">The short answer</h2>
+    <p>A skill is the method: written steps for one job. An app, which the Grok Bot docs also call a plugin, is the access: a connection to a service like Gmail or Slack. A routine is the timing: it tells one Bot when to run the work. An MCP server is how a custom plugin connects when the service isn’t in the catalog. Most useful setups use more than one of these, and none of them replaces the others.</p>
+
+    <h2 id="table">Side by side</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Piece</th><th>What it is</th><th>Where you manage it</th><th>Shared by your Bots?</th></tr></thead>
+      <tbody>
+        <tr><td>Skill</td><td>A reusable set of instructions for how to do a task</td><td>Private skills, under the connected count in Connect apps</td><td>Yes, one library, but each Bot needs the skill enabled</td></tr>
+        <tr><td>App or plugin</td><td>A structured connection to a service</td><td>Connect apps, under Installed</td><td>Yes, apps are account-wide</td></tr>
+        <tr><td>Custom connector (MCP server)</td><td>A plugin you add yourself by server URL or command</td><td>Add a custom connector, at the bottom of Connect apps</td><td>A server started by a command is available to your other Bots too</td></tr>
+        <tr><td>Routine</td><td>Tells one Bot when to run a workflow, on a schedule or after an event</td><td>The owning Bot’s Details tab</td><td>No, it belongs to one Bot</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Each row summarizes the official docs I read on December 14, 2026.</p>
+
+    <h2 id="skill">What a skill is</h2>
+    <p>The docs define a skill as a reusable set of instructions for how to do a task. It captures steps, decision rules, expected output, and safety boundaries. A skill doesn’t give a Bot any new access. The docs say skills are available across your Bots, “although a Bot may need the relevant app or login to use one.” The skill knows how; the app gets the Bot in the door.</p>
+    <p>You ask for a skill by name. If a Bot can’t find a private skill, the docs say to enable it for that Bot under Private skills. My <a href="/grok-bot-skills/">complete guide to Grok Bot skills</a> covers writing, saving, and safety rules in depth.</p>
+
+    <h2 id="apps">Apps and plugins: two words, one shelf</h2>
+    <p>The Grok Bot docs use both words. The apps page says apps “give a Bot a structured way to work with services like Gmail, Notion, and Slack,” and that they are more reliable than clicking through a website when one exists. The troubleshooting page has a section titled “A plugin will not install or authenticate,” and its fix starts by checking that the plugin is listed as installed in Connect apps. So in practice, when you read “plugin” in Grok Bot, think “an app you install from Connect apps.”</p>
+    <p>A few app facts from the docs that trip people up:</p>
+    <ul>
+      <li><strong>Added is not signed in.</strong> Added means the app is installed. If it shows Needs auth or Disconnected, open it and choose Authenticate.</li>
+      <li><strong>Apps are account-wide.</strong> A connected app is available to every Bot you run.</li>
+      <li><strong>An app can only do what your account can do.</strong> It can’t raise your access or change sharing.</li>
+      <li><strong>App logins stay off the computer.</strong> The docs say OAuth tokens are held on the connector backend, and the Bot calls tools without receiving them.</li>
+      <li><strong>Removing an app removes what it added.</strong> You are signed out, so reinstalling means signing in again.</li>
+    </ul>
+
+    <h2 id="mcp">Where MCP servers fit</h2>
+    <p>The MCP support page opens by saying Grok Bot connects to external services and plugins through the Model Context Protocol. If a service isn’t in the catalog, a Bot can add an MCP server by URL or by a command that runs on its computer. You can also do it yourself in the desktop app: choose Add a custom connector, give it a name, pick Remote HTTPS or Command, and choose Add plugin to save it. A server on a private network asks for your approval first.</p>
+    <p>One detail matters for skill writers. The MCP page says MCP prompts are not exposed in Grok Bot, and its note reads: “Package reusable instructions as plugin skills instead.” The docs also describe a Bot that wraps an API “in a plugin with an MCP server and skills.” So a plugin can carry both access and know-how. My general <a href="/compare/skills-vs-mcp/">agent skills vs MCP servers</a> comparison explains that split outside Grok Bot.</p>
+
+    <h2 id="packaged">Skills that come with a plugin</h2>
+    <p>Connect apps is where you find supported apps and packaged skills. The settings page says to select the connected count next to the title to manage installed apps and private skills. The Grok Bot 1.3.0 release notes, dated November 24, 2026, say connecting an app shows Added while its skills finish syncing, and the skills appear when the sync is done.</p>
+    <p>My practical rule: a packaged skill is still a skill. I read it before I let a routine run it, and I check what the app behind it can write to. My <a href="/safety/check-a-skill-before-installing/">safety check before installing a skill</a> works the same for packaged skills as for ones from GitHub.</p>
+
+    <h2 id="routines">Routines: the when</h2>
+    <p>A routine tells one Bot when to run a workflow: on a schedule, or as soon as something happens in an app you use. Routines run in the cloud while your laptop is closed, and every run spends usage. Some triggers, like Slack, GitHub, or Gmail, need that app connected first. That’s the one place where a routine depends on an app. I cover the full split in <a href="/routines/skills-vs-scheduled-tasks/">Grok Bot skills vs routines</a>.</p>
+
+    <h2 id="which">Which one do I need?</h2>
+    <ul>
+      <li><strong>The Bot does the job, but differently every time.</strong> You need a skill.</li>
+      <li><strong>The Bot can’t reach the service, or keeps opening the website.</strong> You need the app. Check Connect apps first.</li>
+      <li><strong>The service isn’t in the catalog.</strong> You need a custom connector, which is an MCP server.</li>
+      <li><strong>The job should happen without you asking.</strong> You need a routine, and the skill should exist first.</li>
+    </ul>
+    <p>Here is one job that uses three of them: a Friday summary of unread newsletters. The Gmail app gives access. A skill says which senders count, the summary format, and that nothing gets sent or deleted. A routine runs the skill every Friday at 4:00 PM. Drop any one and the job breaks: no app, no access; no skill, a drifting format; no routine, it waits for you to remember.</p>
+
+    <h2 id="steps">How I put the pieces together</h2>
+    <ol>
+      <li>Open Connect apps, add the app, finish Authenticate, and confirm it shows under Installed.</li>
+      <li>Ask the Bot to do the task in chat with a safe example, and correct it until the result is right.</li>
+      <li>Ask the Bot to save the method as a skill, with the inputs, steps, output format, and what needs approval.</li>
+      <li>If the Bot can’t find the skill, enable it for that Bot under Private skills.</li>
+      <li>Ask the Bot that owns the job to run the skill on a schedule or after an event, then check When to run.</li>
+      <li>Use Test if the routine offers it, with safe inputs, and check the first real run.</li>
+    </ol>
+    <p>The order follows the docs’ own advice: start with a one-time task, make it reliable, save the method as a skill, and only then automate it.</p>
+
+    <h2 id="mistakes">Common mistakes</h2>
+    <ul>
+      <li>Writing a skill to “use Gmail” when the real problem is that Gmail isn’t connected or authenticated.</li>
+      <li>Installing an app and expecting it to know your preferences. An app gives access, not method.</li>
+      <li>Putting a routine on a job before the skill behind it is reliable.</li>
+      <li>Adding a custom MCP server from someone you don’t know without reading what it can do.</li>
+    </ul>
+
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Is a Grok Bot plugin the same as an app?</h3>
+    <p>In practice, yes. The docs use both words for things you install from Connect apps, and a custom connector is saved with a button labeled Add plugin.</p>
+    <h3>Can a plugin include skills?</h3>
+    <p>Yes. Connect apps lists supported apps and packaged skills, and the MCP docs say to package reusable instructions as plugin skills.</p>
+    <h3>Do I need a skill if I already connected the app?</h3>
+    <p>Only if the job has a method you want repeated. The app gives the Bot access. The skill tells it the steps, the format, and what needs your approval.</p>
+    <h3>Is a routine a kind of skill?</h3>
+    <p>No. A skill describes how to do a task. A routine tells one Bot when to run a workflow, on a schedule or after an event.</p>
+    <h3>Are apps and skills shared across my Bots?</h3>
+    <p>Yes. The docs say a connected app is available to every Bot you run, and private skills are one library shared by all your Bots. Each Bot may still need a private skill enabled.</p>
+    <h2 id="sources">Sources</h2>
+    <p class="sources">I read each source on December 14, 2026, in America/New_York. Products change, so check the official page before you rely on a detail.</p>
+    <ul class="sources">
+      <li>Grok Bot docs, skills and routines (skills, Private skills, Connect apps, Teach a task, Test, routines and usage, best practices): <a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">docs.grok.com/grok-bot/skills-routines-and-automations</a></li>
+      <li>Grok Bot docs, use the computer and apps (Connect an app, Added vs signed in, custom connectors, account-wide apps): <a href="https://docs.grok.com/grok-bot/computer-and-apps">docs.grok.com/grok-bot/computer-and-apps</a></li>
+      <li>Grok Bot docs, MCP support (transports, authentication, prompts packaged as plugin skills): <a href="https://docs.grok.com/grok-bot/mcp">docs.grok.com/grok-bot/mcp</a></li>
+      <li>Grok Bot docs, how Grok Bot works (adding your own tools, a plugin made of an MCP server and skills): <a href="https://docs.grok.com/grok-bot/how-grok-bot-works">docs.grok.com/grok-bot/how-grok-bot-works</a></li>
+      <li>Grok Bot docs, settings and notifications (Connected apps, packaged skills, private skills): <a href="https://docs.grok.com/grok-bot/settings-and-notifications">docs.grok.com/grok-bot/settings-and-notifications</a></li>
+      <li>Grok Bot docs, troubleshooting (a plugin will not install or authenticate, a routine has not run): <a href="https://docs.grok.com/grok-bot/troubleshooting">docs.grok.com/grok-bot/troubleshooting</a></li>
+      <li>Grok Bot docs, frequently asked questions (skill vs routine, Teach a task): <a href="https://docs.grok.com/grok-bot/faq">docs.grok.com/grok-bot/faq</a></li>
+      <li>Grok Bot changelog (release notes for Grok Bot 1.3.0, November 24, 2026, and 1.11.0, included in the December 11, 2026 release): <a href="https://grok.com/product/bot/changelog">grok.com/product/bot/changelog</a></li>
+    </ul>
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/routines/skills-vs-scheduled-tasks/">Grok Bot skills vs routines: the how and the when</a></li>
+      <li><a href="/skills/grok-bot-skills-glossary/">Grok Bot skills glossary: 30 terms in plain English</a></li>
+      <li><a href="/skills/how-to-test-a-grok-bot-skill/">How to test a Grok Bot skill before you schedule it</a></li>
+      <li><a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: free on GitHub</li>
+      <li><a href="/grok-bot-skills-bundle/">Bot Owner Starter Bundle</a> ($19)</li>
+    </ul>
+
+    <p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
