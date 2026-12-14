@@ -71,6 +71,7 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 - [Teach a Task in Grok Bot: Turn a 10-Minute Demo Into a Skill](https://skillsforbots.com/install/teach-a-task/): When Teach a task is available, demonstrate a browser workflow for up to ten minutes, review the draft skill, and test it before scheduling it. Official fallback if the control isn’t there.
 - [How to Share or Publish a Grok Bot Skill With Your Team](https://skillsforbots.com/skills/how-to-share-or-publish/): Publish a private skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot.
 - [How to Edit, Update, and Version a Grok Bot Skill](https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/): Keep a master copy, label each version, re-test, and Sync a published skill. The docs describe no skill version history, so this is my method. Checked December 7, 2026.
+- [How to Test a Grok Bot Skill Before You Schedule It](https://skillsforbots.com/skills/how-to-test-a-grok-bot-skill/): Check the skill loads, run five safe test prompts in fresh chats (normal, new inputs, near miss, missing input, risky request), log the results, then test the routine. Checked December 14, 2026.
 
 ## Safety and approvals
 
@@ -83,6 +84,7 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 - [Agent Skills vs MCP Servers: What Each One Does](https://skillsforbots.com/compare/skills-vs-mcp/): Agent skills teach an AI bot how to do a job. MCP servers connect it to tools and data. A plain comparison, when you need each, and how they work together.
 - [SKILL.md vs CLAUDE.md vs AGENTS.md vs .cursorrules](https://skillsforbots.com/compare/skill-md-vs-claude-md-agents-md/): A plain comparison of when to use each instruction file, and how they can work together.
 - [Grok Bot Skills vs Routines: The How and the When](https://skillsforbots.com/routines/skills-vs-scheduled-tasks/): A skill tells your Grok Bot how to do a job. A routine tells it when. How the two fit together in Grok Bot, with two worked examples.
+- [Grok Bot Skills vs Plugins vs Routines vs Apps](https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/): A skill is the method, an app or plugin is the access, a routine is the timing, and an MCP server is how a custom plugin connects. Where each one lives in Grok Bot and which one you need. Checked December 14, 2026.
 
 ## Roundups
 

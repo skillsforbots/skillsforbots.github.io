@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/grok-bot-skills/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/grok-bot-reminder-skill/</loc>
@@ -74,11 +74,11 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/llms.txt</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/guides/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/install/</loc>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/routines/skills-vs-scheduled-tasks/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/compare/skills-vs-mcp/</loc>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/routines/how-to-set-up-grok-bot-routines/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/compare/skill-md-vs-claude-md-agents-md/</loc>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/install/teach-a-task/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/skills/how-to-share-or-publish/</loc>
@@ -150,10 +150,18 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/skills/grok-bot-skills-glossary/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://skillsforbots.com/skills/how-to-test-a-grok-bot-skill/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
