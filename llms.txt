@@ -72,6 +72,8 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 - [How to Share or Publish a Grok Bot Skill With Your Team](https://skillsforbots.com/skills/how-to-share-or-publish/): Publish a private skill so teammates can use it. Official Publish, Sync, and Unpublish steps, why a description is required, and how this differs from sharing a Bot.
 - [How to Edit, Update, and Version a Grok Bot Skill](https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/): Keep a master copy, label each version, re-test, and Sync a published skill. The docs describe no skill version history, so this is my method. Checked December 7, 2026.
 - [How to Test a Grok Bot Skill Before You Schedule It](https://skillsforbots.com/skills/how-to-test-a-grok-bot-skill/): Check the skill loads, run five safe test prompts in fresh chats (normal, new inputs, near miss, missing input, risky request), log the results, then test the routine. Checked December 14, 2026.
+- [What Changed in Grok Bot Skills (December 2026)](https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/): Every Grok Bot skill, Library, and routine update from December 4–20, 2026: personal Bot skills without a team, editable skill files with rollback, edit history, server fallback, and Code Mode for routines. Checked December 21, 2026.
+- [Grok Bot Handoff Notes: Passing Work Between Bots](https://skillsforbots.com/skills/grok-bot-handoff-notes/): How Grok Bot’s group chats and asynchronous handoffs work, the Personal vs Team Bot rules, a six-part handoff note template, and how to stop bot-to-bot loops. Checked December 21, 2026.
 
 ## Safety and approvals
 

@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/grok-bot-skills/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/grok-bot-reminder-skill/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/grok-bot-fleet-coordinator-skill/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/grok-bot-credit-coach-skill/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/coordinate-multiple-ai-bots/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/ai-bot-ask-before-acting/</loc>
@@ -74,11 +74,11 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/llms.txt</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/guides/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/install/</loc>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://skillsforbots.com/skills/how-to-edit-and-version-a-skill/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://skillsforbots.com/compare/grok-bot-skills-vs-plugins/</loc>
@@ -163,5 +163,13 @@
   <url>
     <loc>https://skillsforbots.com/skills/how-to-test-a-grok-bot-skill/</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://skillsforbots.com/skills/grok-bot-handoff-notes/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
