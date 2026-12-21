@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Bot Handoff Notes: Passing Work Between Bots | Skills for Bots</title>
+  <meta name="description" content="How to pass work between Grok Bots using group chats, async handoffs, and a six-part handoff note template—plus official limits and how to stop bot loops.">
+  <link rel="canonical" href="https://skillsforbots.com/skills/grok-bot-handoff-notes/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="Grok Bot Handoff Notes: Passing Work Between Bots | Skills for Bots">
+  <meta property="og:description" content="How to pass work between Grok Bots using group chats, async handoffs, and a six-part handoff note template—plus official limits and how to stop bot loops.">
+  <meta property="og:url" content="https://skillsforbots.com/skills/grok-bot-handoff-notes/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Bot Handoff Notes: Passing Work Between Bots | Skills for Bots">
+  <meta name="twitter:description" content="How to pass work between Grok Bots using group chats, async handoffs, and a six-part handoff note template—plus official limits and how to stop bot loops.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#article",
+      "headline": "Grok Bot handoff notes: passing work between Bots",
+      "description": "How to pass work between Grok Bots using group chats, async handoffs, and a six-part handoff note template—plus official limits and how to stop bot loops.",
+      "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/",
+      "mainEntityOfPage": "https://skillsforbots.com/skills/grok-bot-handoff-notes/",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Handoff notes",
+          "item": "https://skillsforbots.com/skills/grok-bot-handoff-notes/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Pass work between Grok Bots with a handoff note",
+      "description": "Assign one owner per stage, pick group chat or async handoff, send a six-part handoff note with explicit approval boundaries, and stop unwanted bot loops.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Assign one owner per stage",
+          "text": "Give each Bot one job so two Bots do not edit the same draft or chase the same source at once.",
+          "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick group chat or async handoff",
+          "text": "Use a group chat of two to six Bots when you want visible handoffs, or an asynchronous bot-to-bot message when one Bot owns a source system and another owns the deliverable.",
+          "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Use a six-part handoff note",
+          "text": "Include the receiving owner, exact goal, sources or files, what is done so far, the approval boundary, and where the reply should land.",
+          "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Keep approvals outside group chats",
+          "text": "Approval requests, secret or login requests, and email or Slack drafts do not appear in a group chat, so route any send or spend step back to a one-to-one chat.",
+          "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Send images directly between Bots",
+          "text": "Bot-to-group handoff messages are text-only, so tell the Bot to send any image directly to the receiving Bot when that teammate must inspect it.",
+          "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#steps"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Set a stop rule for bot-to-bot loops",
+          "text": "Tell your Bots not to message other Bots without asking you first, and ask each Bot to remember that rule so you avoid runaway usage.",
+          "url": "https://skillsforbots.com/skills/grok-bot-handoff-notes/#steps"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › Handoff notes</p>
+    <h1>Grok Bot handoff notes: passing work between Bots</h1>
+    <p class="lede">Each Grok Bot keeps its own memory. Here is how Grok Bot’s group chats and asynchronous handoffs actually work, the six-part handoff note I use between Bots, and how to keep bot-to-bot messages under control.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-21">December 21, 2026</time></p>
+  </header>
+  <main>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#two-ways">How Grok Bot passes work between Bots</a></li>
+        <li><a href="#matrix">Personal Bot vs Team Bot handoff rules</a></li>
+        <li><a href="#limits">Five official limits to plan around</a></li>
+        <li><a href="#template">The six-part handoff note template</a></li>
+        <li><a href="#steps">How to set up a clean handoff workflow</a></li>
+        <li><a href="#examples">Two worked handoff examples</a></li>
+        <li><a href="#stop-loops">How to stop Bots from messaging each other</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <p>Once you run more than one Grok Bot, the hardest part is rarely the individual Bot—it is the seam between them. Each Bot keeps its own memory, so when one Bot hands a job to another without a clear note, the second Bot either repeats the research, misses an approval rule, or replies in the wrong place.</p>
+
+    <p>I use a short, structured handoff note whenever one Grok Bot passes work to another. Below is how Grok Bot’s built-in handoffs actually work according to the official docs (checked December 21, 2026), the six fields I put in every handoff note, and how to stop noisy bot-to-bot loops.</p>
+
+    <h2 id="two-ways">1. How Grok Bot passes work between Bots</h2>
+    <p>The official Grok Bot collaboration docs describe two built-in ways for Bots to pass work to each other:</p>
+    <ul>
+      <li><strong>Group chats (2 to 6 Bots):</strong> Press <code>Cmd/Ctrl+Shift+N</code> on desktop (or <strong>+ → New Group Chat</strong> on iPhone or Android) and add two to six Bots in the <strong>To:</strong> field. Use a group when several Bots need one shared outcome and visible handoffs. Type <code>@</code> to direct a step to one Bot, or use <strong>Reply</strong> on a Bot’s message.</li>
+      <li><strong>Asynchronous bot-to-bot handoffs:</strong> Outside a group, one Bot can send an asynchronous message directly to another Bot. The receiving Bot wakes, handles the request, and replies later, and you can see the handoff in the conversation. This fits best when one Bot owns a source system, another owns the deliverable, or a specialist needs to review a draft.</li>
+    </ul>
+    <p>In both cases, the official docs recommend assigning a single owner at each stage. Parallel handoffs create duplicate work and noisy updates.</p>
+
+    <h2 id="matrix">2. Personal Bot vs Team Bot handoff rules</h2>
+    <p>A handoff requires a Bot acting for one person on that turn. Where you ask—and whether the Bot is personal or a Team Bot—decides whether it can message another Bot and where the reply lands:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bot</th>
+            <th>Where you ask</th>
+            <th>Can it message other Bots?</th>
+            <th>Acting for</th>
+            <th>Where the reply lands</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Personal Bot</td>
+            <td>The app, or your own Slack DM with it</td>
+            <td>Yes</td>
+            <td>You</td>
+            <td>The app chat, not Slack</td>
+          </tr>
+          <tr>
+            <td>Personal Bot</td>
+            <td>A Slack channel thread</td>
+            <td>No</td>
+            <td>Nobody (the thread is shared)</td>
+            <td>The Bot says it can’t do that</td>
+          </tr>
+          <tr>
+            <td>Team Bot</td>
+            <td>A Slack channel thread or Slack DM</td>
+            <td>Yes, to that person’s own Bots</td>
+            <td>The teammate who mentioned it</td>
+            <td>The same Slack thread</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you want Bots to hand off work from a shared Slack channel, you need a shared Team Bot added to Slack rather than a personal Bot.</p>
+
+    <h2 id="limits">3. Five official limits to plan around</h2>
+    <p>Before you wire up a multi-Bot handoff, check these five rules from the official docs so nothing stalls mid-run:</p>
+    <ol>
+      <li><strong>No approvals or drafts inside group chats:</strong> Approval requests, secret and login requests, and email or Slack drafts do not appear in a group chat. If the final step sends a message or needs a sign-in, hand it to one Bot in a one-to-one chat.</li>
+      <li><strong>Bot-to-group handoffs are text-only:</strong> A Bot cannot pass an image through a bot-to-group handoff message. Tell it to send the image directly to the receiving Bot when that Bot must inspect it.</li>
+      <li><strong>Shared Bots cannot mix with local-computer Bots in a group:</strong> You can add a Bot a teammate shared with you to a group chat, but not alongside Bots that run on your own computer.</li>
+      <li><strong>Every reply uses quota:</strong> Every Bot reply counts toward your usage, including group chat replies and messages between Bots. Fewer Bots per group means fewer replies.</li>
+      <li><strong>Replies can drift into private chats:</strong> Even when you start in a group, a Bot can message you in its own chat or message another Bot privately. To keep replies in the group, tell each Bot: <em>“Remember: in group chats, reply in the group.”</em></li>
+    </ol>
+
+    <h2 id="template">4. The six-part handoff note template</h2>
+    <p>Because each Bot keeps its own memory, a short written note carries the context that would otherwise drop between chats. Here is the exact six-part template I put inside my coordination skills:</p>
+    <pre><code>HANDOFF NOTE
+- Owner &amp; next step: @BotName — [one concrete next action]
+- Goal: [the finished output needed, not click-by-click steps]
+- Sources &amp; files: [exact links, file paths, or shared files; send images direct]
+- Done so far: [verified facts only; list anything missing or unverified]
+- Approval boundary: [what the Bot may change vs what requires my yes]
+- Where to reply: [this group chat / one-to-one chat with me]</code></pre>
+    <div class="tip">
+      <h3>Why I always repeat the approval boundary</h3>
+      <p>A receiving Bot does not automatically inherit a verbal guardrail you gave a different Bot last week. Stating “draft only; do not send, post, or spend” inside the handoff note keeps the boundary visible on every turn.</p>
+    </div>
+
+    <h2 id="steps">5. How to set up a clean handoff workflow</h2>
+    <ol>
+      <li><strong>Assign one owner per stage:</strong> Give each Bot one job so two Bots do not edit the same draft or chase the same source at once.</li>
+      <li><strong>Pick group chat or async handoff:</strong> Use a group chat of two to six Bots when you want visible handoffs, or an asynchronous bot-to-bot message when one Bot owns a source system and another owns the deliverable.</li>
+      <li><strong>Use a six-part handoff note:</strong> Include the receiving owner, exact goal, sources or files, what is done so far, the approval boundary, and where the reply should land.</li>
+      <li><strong>Keep approvals outside group chats:</strong> Approval requests, secret or login requests, and email or Slack drafts do not appear in a group chat, so route any send or spend step back to a one-to-one chat.</li>
+      <li><strong>Send images directly between Bots:</strong> Bot-to-group handoff messages are text-only, so tell the Bot to send any image directly to the receiving Bot when that teammate must inspect it.</li>
+      <li><strong>Set a stop rule for bot-to-bot loops:</strong> Tell your Bots not to message other Bots without asking you first, and ask each Bot to remember that rule so you avoid runaway usage.</li>
+    </ol>
+
+    <h2 id="examples">6. Two worked handoff examples</h2>
+    <h3>Example A: Three-stage group chat (Research → Draft → Review)</h3>
+    <p>This follows the single-owner kickoff pattern from the official docs, with an explicit approval boundary added:</p>
+    <pre><code>@Researcher gather the primary docs and link every claim.
+@Writer turn those links into a 1,000-word draft.
+@Reviewer check the draft against the links and list only blocking issues.
+Reply here in the group. Do not publish or send anything.</code></pre>
+    <p>Notice that none of the three Bots are asked to send an email or publish a page inside the group, because approval cards and drafts do not appear in group chats.</p>
+
+    <h3>Example B: Async handoff from a source Bot to a deliverable Bot</h3>
+    <p>When one Bot holds access to a connected app and a second Bot formats the weekly report, I ask the first Bot to send an asynchronous handoff note:</p>
+    <pre><code>HANDOFF NOTE
+- Owner &amp; next step: @ReportBot — build the Monday summary table from the attached CSV
+- Goal: One clean Markdown summary with open blockers at the top
+- Sources &amp; files: /workspace/weekly/monday-export.csv (verified Dec 21)
+- Done so far: Exported 14 open items; 2 items had no due date and are flagged
+- Approval boundary: Save the draft file only. Do not email or post in Slack.
+- Where to reply: Reply in my one-to-one chat with @ReportBot</code></pre>
+
+    <h2 id="stop-loops">7. How to stop Bots from messaging each other</h2>
+    <p>The official docs are clear that there is no toggle switch to block bot-to-bot messaging on personal Bots. Bots message each other to hand off work, and they follow your written instructions about it:</p>
+    <ul>
+      <li>Tell the Bots in the chat: <em>“Don’t message other Bots. Ask me first.”</em></li>
+      <li>Ask each Bot to remember that rule so it sticks across future turns.</li>
+      <li>If a Bot keeps starting new work, open that Bot’s own chat and tell it to stop, or quiet it by turning off its notifications or hiding it.</li>
+      <li>On teams, the December 18, 2026 changelog also added a <strong>Send to bot</strong> control for team admins when an insight shows a Bot keeps waking another Bot or waking itself for nothing, so the Bot can fix the loop.</li>
+    </ul>
+    <p>If you want a fuller multi-Bot setup beyond handoff notes—lanes, a single coordinator, and a weekly review—see my guide on <a href="/coordinate-multiple-ai-bots/">how to coordinate multiple Grok Bots</a> or the <a href="/grok-bot-fleet-coordinator-skill/">Bot Fleet Coordinator</a> skill pack.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Checked on December 21, 2026 against the official Grok Bot documentation and changelog.</p>
+    <ul class="sources">
+      <li>Grok Bot docs, message and collaborate (group chats, directing messages, keeping replies in the group, stopping bot-to-bot messages, async handoffs, Personal vs Team Bot table): <a href="https://docs.grok.com/grok-bot/chat-and-collaboration">docs.grok.com/grok-bot/chat-and-collaboration</a></li>
+      <li>Grok Bot docs, create and manage Bots (separate Bot memory, passing context via direct messages, group chats, and shared files): <a href="https://docs.grok.com/grok-bot/bots">docs.grok.com/grok-bot/bots</a></li>
+      <li>Grok Bot docs, approvals, security, and privacy: <a href="https://docs.grok.com/grok-bot/approvals-security-and-privacy">docs.grok.com/grok-bot/approvals-security-and-privacy</a></li>
+      <li>Grok Bot official changelog (December 18, 2026 Send to bot admin insight): <a href="https://grok.com/product/bot/changelog">grok.com/product/bot/changelog</a></li>
+    </ul>
+
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/coordinate-multiple-ai-bots/">How to coordinate multiple Grok Bots without losing track</a></li>
+      <li><a href="/safety/approval-rules/">Grok Bot approval rules: a no-send, no-spend template</a></li>
+      <li><a href="/skills/what-changed-in-grok-bot-skills-december-2026/">What changed in Grok Bot skills (December 2026)</a></li>
+      <li><a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: free on GitHub</li>
+      <li><a href="/grok-bot-fleet-coordinator-skill/">Bot Fleet Coordinator</a> ($12)</li>
+    </ul>
+    <p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
