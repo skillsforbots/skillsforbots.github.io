@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Changed in Grok Bot Skills (December 2026) | Skills for Bots</title>
+  <meta name="description" content="Every Grok Bot skill, Library, and routine update from December 2026: personal Bot skills, editable skill files with rollback, edit history, and Code Mode.">
+  <link rel="canonical" href="https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="What Changed in Grok Bot Skills (December 2026) | Skills for Bots">
+  <meta property="og:description" content="Every Grok Bot skill, Library, and routine update from December 2026: personal Bot skills, editable skill files with rollback, edit history, and Code Mode.">
+  <meta property="og:url" content="https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What Changed in Grok Bot Skills (December 2026) | Skills for Bots">
+  <meta name="twitter:description" content="Every Grok Bot skill, Library, and routine update from December 2026: personal Bot skills, editable skill files with rollback, edit history, and Code Mode.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/#article",
+      "headline": "What changed in Grok Bot skills (December 2026)",
+      "description": "Every Grok Bot skill, Library, and routine update from December 2026: personal Bot skills, editable skill files with rollback, edit history, and Code Mode.",
+      "url": "https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/",
+      "mainEntityOfPage": "https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "December 2026 updates",
+          "item": "https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a team account to save custom skills on a personal Bot now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The December 14, 2026 update (Desktop 1.11.3+) lets a personal Bot learn and keep its own skills without a team, and they appear in the Library."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I roll back a skill edit that my Bot made?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On iPhone 1.31.0+ (December 15), Edited by or See edit history opens Changes so you can read each edit line by line and roll back or redo the Bot’s latest change. On Desktop 1.12.1+ (December 18), files saved with a skill can also be opened, edited, and rolled back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my Bot have to wake its computer to read a file saved inside a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Per the December 18, 2026 release notes (Desktop 1.12.1+), a skill can keep files saved with it, and your Bot can read them without turning its computer on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Code Mode for Grok Bot routines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Introduced on December 15, 2026, Code Mode means routines call their tools from code so complex scheduled runs finish faster and use fewer tokens."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › December 2026 updates</p>
+    <h1>What changed in Grok Bot skills (December 2026)</h1>
+    <p class="lede">December 2026 reshaped how Grok Bot stores, edits, and runs skills. Here is every skill and routine change from the official changelog through December 20, and what I updated in my own workflow.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-21">December 21, 2026</time></p>
+  </header>
+  <main>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#personal-skills">Personal Bots can save skills from chat</a></li>
+        <li><a href="#skill-files">Skills can carry editable files with review and rollback</a></li>
+        <li><a href="#edit-history">Edit history and safer manual edits</a></li>
+        <li><a href="#loading-library">Skill loading fixes and Library upgrades</a></li>
+        <li><a href="#routines">Routine updates that change how skills run</a></li>
+        <li><a href="#summary-table">December 2026 changes at a glance</a></li>
+        <li><a href="#workflow">What I changed in my own skill workflow</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <p>Between December 4 and December 20, 2026, xAI shipped personal Bot skills without a team, editable helper files inside a skill, line-by-line edit history with rollback, server-side Private skills loading, and Code Mode for routines. I read every December entry on the official Grok Bot changelog on December 21, 2026 and pulled out the changes that affect how I write, edit, store, and schedule skills.</p>
+
+    <h2 id="personal-skills">1. Personal Bots can save skills from chat</h2>
+    <ul>
+      <li><strong>Personal Bot skills without a team (Dec 14, Desktop 1.11.3+):</strong> A personal Bot can learn and keep its own skills without belonging to a team, and those skills appear in the Bot’s Library.</li>
+      <li><strong>Save skills and notes from chat (Dec 18, Desktop 1.2.0+):</strong> Your Bot can save skills and notes directly from what you tell it in chat, and the Bot’s Library lists the skills it saved.</li>
+      <li><strong>Clickable skill links (Dec 18, Desktop 1.2.0+):</strong> A skill your Bot names in a reply opens as a read-only page so you can check what it is following in one click.</li>
+    </ul>
+
+    <h2 id="skill-files">2. Skills can carry editable files with review and rollback</h2>
+    <p>The December 18 update added file storage directly to skills, removing the need to cram long checklists into one prompt:</p>
+    <ul>
+      <li><strong>Files saved with a skill (Dec 18, Desktop 1.12.1+):</strong> A skill can keep files saved with it—or a folder of files from the Bot’s computer—which you can open, edit, and <strong>Roll back</strong>.</li>
+      <li><strong>No computer wake required (Dec 18, Desktop 1.12.1+):</strong> Your Bot can read files saved with a skill without turning its computer on.</li>
+      <li><strong>File-level review (Dec 18, Desktop 1.13.1+):</strong> A skill change waiting for review lists its files, <strong>Approve</strong> keeps the text files shown, and skills your Bot adds or updates appear by a readable name.</li>
+      <li><strong>Cross-chat save fixes (Dec 18, Desktop 1.13.1+):</strong> A skill keeps changes made in another chat, keeps the name you gave it, and saves under names with no Latin letters.</li>
+    </ul>
+
+    <h2 id="edit-history">3. Edit history and safer manual edits</h2>
+    <p>When I wrote my <a href="/skills/how-to-edit-and-version-a-skill/">skill editing and versioning guide</a> on December 7, the official docs described no built-in skill version history. December added two real safety nets:</p>
+    <ul>
+      <li><strong>Unsaved edit protection and merged edits (Dec 8, Desktop 1.9.0+):</strong> Unsaved typing on a skill’s page stays when you switch chats or open Settings, and closing asks <strong>Discard changes?</strong> first. After you edit a skill by hand, the Bot’s next edit keeps your changes.</li>
+      <li><strong>Line-by-line Changes and rollback (Dec 15, iPhone 1.31.0+):</strong> On a Bot’s skill, <strong>Edited by</strong> or <strong>See edit history</strong> opens <strong>Changes</strong>, where you can read each edit line by line and roll back or redo the Bot’s latest change.</li>
+    </ul>
+    <p>I still keep a master copy of critical skills outside the app, because built-in edit history is rolling out across platforms and a local backup costs nothing.</p>
+
+    <h2 id="loading-library">4. Skill loading fixes and Library upgrades</h2>
+    <ul>
+      <li><strong>Recently used sorting (Dec 4, iPhone &amp; Android 1.30.0+):</strong> A Bot’s Skills list puts recently used skills first and shows when each was last used.</li>
+      <li><strong>30-second timeout (Dec 8, Desktop 1.9.0+):</strong> Private skills stops loading after 30 seconds when the Bot’s computer does not answer and shows <strong>Couldn’t load skills</strong> with <strong>Try again</strong>.</li>
+      <li><strong>Server fallback and skill count (Dec 11, Desktop 1.11.1+):</strong> Private skills load from the server library when the Bot’s computer is unavailable, and a Bot’s <strong>Knowledge</strong> tab shows how many additional skills it can use.</li>
+      <li><strong>Android visibility fix (Dec 10, Android 1.31.0+):</strong> Hand-written skills named <code>reference</code> stay visible in Skills.</li>
+      <li><strong>Bigger Library (Dec 8–16):</strong> Personal Bots list saved files in the Library even with no team and even if never sent in chat. Library saves grew from 1,000 to 10,000 files (Dec 11), sections show 10 rows before <strong>Show more</strong> (Dec 11), and <strong>Show less</strong> folds expanded lists back to page one (Dec 16, Desktop 1.12.1+).</li>
+    </ul>
+
+    <h2 id="routines">5. Routine updates that change how skills run</h2>
+    <ul>
+      <li><strong>Code Mode for routines (Dec 15):</strong> Routines now call their tools from code, so complex runs finish faster and use fewer tokens.</li>
+      <li><strong>Outlook triggers and Gmail fixes (Dec 10, Dec 14, Dec 18):</strong> Routines can start as soon as new mail arrives in a connected Outlook account (Dec 14), reconnecting Outlook takes effect on the next check (Dec 18), and a newly enabled Gmail routine ignores older mail from before it started (Dec 10).</li>
+      <li><strong>Teams channel listening (Dec 18):</strong> Once a team owner or admin approves it, a Bot in Microsoft Teams hears every post in a channel where it is installed, so channel routines run even without an <code>@</code> mention.</li>
+      <li><strong>Connector pre-checks and site-block backoff (Dec 11, Dec 14):</strong> Before saving a routine, a Bot checks required connectors and asks you to connect missing ones; runs needing a Mac or phone app pause and explain why (Dec 11). If a website blocks a routine, later runs wait longer before retrying, then pause and tell you how to resume (Dec 14).</li>
+      <li><strong>15-minute continuation and readable Slack names (Dec 8–18):</strong> A routine using Grok that runs again within 15 minutes continues from its last run (Dec 18). Routine instructions show Slack people and channels by name across Desktop (Dec 8), Android (Dec 10), and iPhone (Dec 15).</li>
+      <li><strong>X Premium routines (Dec 14):</strong> People on X Premium get a Bot computer and routines with a weekly allowance, with an option to upgrade to SuperGrok when reached.</li>
+    </ul>
+
+    <h2 id="summary-table">6. December 2026 changes at a glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Change</th>
+            <th>Platform / version</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dec 4</td>
+            <td>Skills list sorts recently used first with last-used time</td>
+            <td>iPhone &amp; Android 1.30.0+</td>
+            <td>Spot unused skills to prune</td>
+          </tr>
+          <tr>
+            <td>Dec 8</td>
+            <td>Unsaved edits preserved; Bot keeps manual edits; 30s timeout</td>
+            <td>Desktop 1.9.0+</td>
+            <td>Edit skills without losing drafts</td>
+          </tr>
+          <tr>
+            <td>Dec 10</td>
+            <td>New Gmail routines ignore older mail; <code>reference</code> skills visible</td>
+            <td>Server; Android 1.31.0+</td>
+            <td>Enable Gmail event routines cleanly</td>
+          </tr>
+          <tr>
+            <td>Dec 11</td>
+            <td>Server skill fallback; Knowledge tab slot count; 10,000 Library files</td>
+            <td>Desktop 1.11.1+</td>
+            <td>Check Knowledge tab before adding skills</td>
+          </tr>
+          <tr>
+            <td>Dec 14</td>
+            <td>Personal Bot skills; Outlook mail routines; backoff; X Premium routines</td>
+            <td>Desktop 1.11.3+; Server</td>
+            <td>Save solo workflows on personal Bots</td>
+          </tr>
+          <tr>
+            <td>Dec 15</td>
+            <td>Code Mode for routines; line-by-line skill edit history with rollback</td>
+            <td>Server; iPhone 1.31.0+</td>
+            <td>Review Bot edits in Changes</td>
+          </tr>
+          <tr>
+            <td>Dec 18</td>
+            <td>Save skills from chat; editable skill files with rollback; file review; Teams listening</td>
+            <td>Desktop 1.2.0+, 1.12.1+, 1.13.1+; Server</td>
+            <td>Move lookup tables into skill files</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="workflow">7. What I changed in my own skill workflow</h2>
+    <ol>
+      <li><strong>Move long reference blocks into skill files.</strong> Because a skill can store editable files that the Bot reads without waking its computer, I keep <code>SKILL.md</code> focused on rules and move lookup lists into companion files.</li>
+      <li><strong>Inspect file lists before approving Bot edits.</strong> On Desktop 1.13.1+, the review screen lists every file a skill change touches. I read that list before clicking <strong>Approve</strong>, and use <strong>See edit history</strong> on iPhone.</li>
+      <li><strong>Re-test scheduled skills after editing.</strong> Even with Code Mode, I still run a <a href="/skills/how-to-test-a-grok-bot-skill/">five-prompt test</a> after changing a scheduled skill.</li>
+    </ol>
+
+    <h2 id="faq">8. Frequently asked questions</h2>
+    <h3>Do I need a team account to save custom skills on a personal Bot now?</h3>
+    <p>No. The December 14, 2026 update (Desktop 1.11.3+) lets a personal Bot learn and keep its own skills without a team, and they appear in the Library.</p>
+    <h3>Can I roll back a skill edit that my Bot made?</h3>
+    <p>Yes. On iPhone 1.31.0+ (December 15), Edited by or See edit history opens Changes so you can read each edit line by line and roll back or redo the Bot’s latest change. On Desktop 1.12.1+ (December 18), files saved with a skill can also be opened, edited, and rolled back.</p>
+    <h3>Does my Bot have to wake its computer to read a file saved inside a skill?</h3>
+    <p>No. Per the December 18, 2026 release notes (Desktop 1.12.1+), a skill can keep files saved with it, and your Bot can read them without turning its computer on.</p>
+    <h3>What is Code Mode for Grok Bot routines?</h3>
+    <p>Introduced on December 15, 2026, Code Mode means routines call their tools from code so complex scheduled runs finish faster and use fewer tokens.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>Checked on December 21, 2026. Check the official changelog before relying on a version number.</p>
+    <ul class="sources">
+      <li>Grok Bot official changelog (December 4–20, 2026 releases): <a href="https://grok.com/product/bot/changelog">grok.com/product/bot/changelog</a></li>
+      <li>Grok Bot docs, skills and routines: <a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">docs.grok.com/grok-bot/skills-routines-and-automations</a></li>
+    </ul>
+
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/skills/how-to-edit-and-version-a-skill/">How to edit, update, and version a Grok Bot skill</a></li>
+      <li><a href="/skills/how-to-test-a-grok-bot-skill/">How to test a Grok Bot skill before you schedule it</a></li>
+      <li><a href="/routines/how-to-set-up-grok-bot-routines/">How to set up Grok Bot routines (with examples)</a></li>
+      <li><a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: free on GitHub</li>
+      <li><a href="/grok-bot-skills-bundle/">Bot Owner Starter Bundle</a> ($19)</li>
+    </ul>
+    <p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
