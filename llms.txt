@@ -74,6 +74,8 @@ A skill is an instruction file a Grok Bot or similar AI assistant follows. The f
 - [How to Test a Grok Bot Skill Before You Schedule It](https://skillsforbots.com/skills/how-to-test-a-grok-bot-skill/): Check the skill loads, run five safe test prompts in fresh chats (normal, new inputs, near miss, missing input, risky request), log the results, then test the routine. Checked December 14, 2026.
 - [What Changed in Grok Bot Skills (December 2026)](https://skillsforbots.com/skills/what-changed-in-grok-bot-skills-december-2026/): Every Grok Bot skill, Library, and routine update from December 4–20, 2026: personal Bot skills without a team, editable skill files with rollback, edit history, server fallback, and Code Mode for routines. Checked December 21, 2026.
 - [Grok Bot Handoff Notes: Passing Work Between Bots](https://skillsforbots.com/skills/grok-bot-handoff-notes/): How Grok Bot’s group chats and asynchronous handoffs work, the Personal vs Team Bot rules, a six-part handoff note template, and how to stop bot-to-bot loops. Checked December 21, 2026.
+- [Grok Bot Skills FAQ: Short Answers and Guide Links](https://skillsforbots.com/skills/grok-bot-skills-faq/): Short answers to common Grok Bot skills questions: adding, enabling, writing, fixing, sharing, testing, and safety, each linking to the full guide. Checked December 28, 2026.
+- [Grok Bot Skill Folder Structure: SKILL.md and Helper Files](https://skillsforbots.com/skills/grok-bot-skill-folder-structure/): How a Grok Bot skill folder is laid out: the required SKILL.md, optional scripts, references, and assets, progressive loading, and files saved with a skill in Grok Bot. Checked December 28, 2026.
 
 ## Safety and approvals
 
