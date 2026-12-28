@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Bot Skills FAQ: Short Answers and Guide Links | Skills for Bots</title>
+  <meta name="description" content="Short answers to common Grok Bot skills questions: adding, enabling, writing, fixing, sharing, testing, and safety, each linking to the full guide. Checked December 28, 2026.">
+  <link rel="canonical" href="https://skillsforbots.com/skills/grok-bot-skills-faq/">
+  <link rel="alternate" type="text/plain" href="https://skillsforbots.com/llms.txt" title="llms.txt">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Skills for Bots">
+  <meta property="og:title" content="Grok Bot Skills FAQ: Short Answers and Guide Links | Skills for Bots">
+  <meta property="og:description" content="Short answers to common Grok Bot skills questions: adding, enabling, writing, fixing, sharing, testing, and safety, each linking to the full guide. Checked December 28, 2026.">
+  <meta property="og:url" content="https://skillsforbots.com/skills/grok-bot-skills-faq/">
+  <meta property="og:image" content="https://skillsforbots.com/skillsforbots-logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Bot Skills FAQ: Short Answers and Guide Links | Skills for Bots">
+  <meta name="twitter:description" content="Short answers to common Grok Bot skills questions: adding, enabling, writing, fixing, sharing, testing, and safety, each linking to the full guide. Checked December 28, 2026.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --fg: #1a1814;
+      --muted: #5c574e;
+      --card: #fffcf7;
+      --border: #e2ddd3;
+      --accent: #154f4a;
+      --accent-hover: #0e3834;
+      --free-bg: #e8f0ee;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header, main, footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header { padding-top: 3.5rem; padding-bottom: 0.5rem; }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lede { margin: 0 0 1.5rem; color: var(--muted); }
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 1rem; }
+    .free {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+    .free h3, .pack h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.0625rem;
+      font-weight: 650;
+    }
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 0 0 0.85rem;
+    }
+    .pack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .pack p, .free p { margin: 0 0 0.75rem; }
+    .pack p:last-child, .free p:last-child { margin-bottom: 0; }
+    .disclaimer { color: var(--muted); font-size: 0.9375rem; }
+    .buy { font-weight: 550; }
+    footer {
+      margin-top: 2.5rem;
+      padding-bottom: 3rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+      .crumb { margin: 0 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+    .tip {
+      background: var(--free-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .tip h3 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .tip p:last-child { margin-bottom: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+    ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+    li { margin: 0 0 0.35rem; }
+    .brand { margin: 0 0 0.5rem; font-weight: 650; color: var(--accent); letter-spacing: 0.02em; }
+    .repo { font-weight: 550; }
+    .updated { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--muted); }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    .toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .toc ol { margin: 0; }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; font-weight: 650; }
+    code { font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; background: var(--card); }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: var(--free-bg); font-weight: 650; }
+    .sources { font-size: 0.9375rem; }
+    .sources li { overflow-wrap: anywhere; }
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 550;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { color: var(--accent); background: var(--card); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://skillsforbots.com/skills/grok-bot-skills-faq/#article",
+      "headline": "Grok Bot skills FAQ",
+      "description": "Short answers to common Grok Bot skills questions: adding, enabling, writing, fixing, sharing, testing, and safety, each linking to the full guide. Checked December 28, 2026.",
+      "url": "https://skillsforbots.com/skills/grok-bot-skills-faq/",
+      "mainEntityOfPage": "https://skillsforbots.com/skills/grok-bot-skills-faq/",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": "https://skillsforbots.com/skillsforbots-logo.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://skillsforbots.com/#organization",
+        "name": "Skills for Bots",
+        "url": "https://skillsforbots.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skillsforbots.com/skillsforbots-logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Skills for Bots",
+          "item": "https://skillsforbots.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://skillsforbots.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Grok Bot skills FAQ",
+          "item": "https://skillsforbots.com/skills/grok-bot-skills-faq/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Grok Bot skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A skill is a reusable set of instructions for how to do a task. It captures the steps, decision rules, expected output, and safety boundaries. My complete guide to Grok Bot skills covers the rest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are agent skills the same as prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A prompt is something you type once in a chat. A skill is saved instructions the Bot can load again on later runs, whenever a request matches its description. What are agent skills? explains the difference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know how to code to use a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Most everyday skills are plain English instructions. Coding knowledge helps mainly when a skill includes scripts, so you can check what a script does. Skill folder structure shows where helper files sit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Grok Bot skills free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Grok Bot docs I read don’t list a separate charge for skills. The work a skill does uses your normal Grok Bot usage, like any other task. Best Grok Bot skills for everyday life admin lists free and paid options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add a skill to Grok Bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do the task once and ask the Bot to save the process as a skill, use Teach a task to show it a browser workflow, or paste a SKILL.md and ask the Bot to save it as a private skill. Then test it on something harmless. The Grok Bot skill install hub lists every method."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install a skill on every Bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Grok Bot docs say private skills are one library shared by all your Bots. If one Bot can’t find a skill, open Connect apps in the sidebar, select the connected count next to the title, and enable the skill for that Bot under Private skills. How to install Grok Bot skills from GitHub shows the check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do skills from GitHub work in Grok Bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, if the skill sticks to the name and description fields and plain instructions. Paste it into a chat, ask your Bot to save it as a private skill, and test it. Grok Bot skills on GitHub lists free repos and their licenses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Teach a task in Grok Bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the official way to demonstrate a browser workflow instead of describing every step. When the control is available, you show the job once on the Bot’s computer, and the Bot turns that recording into a draft skill. Teach a task in Grok Bot walks through the six official steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I don’t see Teach a task?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The docs say teach-by-demonstration may be enabled gradually. If the control is not visible, ask the Bot to create a skill from written instructions and the completed task. Teach a task in Grok Bot covers the fallback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the file have to be called SKILL.md?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in the open Agent Skills format. Name the file SKILL.md, in capitals, and put it in a folder with the same name as the skill’s name field. The annotated SKILL.md template shows the layout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Grok Bot skill description?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the short text in a skill’s frontmatter that says what the skill does and when to use it. The Grok Bot docs say teammates and their Bots use the description to decide when a skill applies. How to write a Grok Bot skill description that triggers gives a four-part formula."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can a skill description be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Agent Skills specification allows 1 to 1,024 characters. A few sentences is usually enough. The skill description guide shows before-and-after rewrites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a Grok Bot skill be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Long enough to cover one job and no longer. The Agent Skills specification suggests keeping the main SKILL.md under 500 lines and moving long reference material into separate files. Grok Bot skill folder structure explains where those files go."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn’t my Grok Bot skill loading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The usual causes are: the skill is saved but not enabled for this Bot, you have not asked for it by name, the description is too vague, the save failed, or the file has a format problem. Check enablement first, then the name and description, then the file. Why your Grok Bot skill isn’t loading has the fixes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to ask for a skill by name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the most reliable way to confirm the Bot can see it. The official docs say to use a skill, ask the Bot for it by name. A good description helps the Bot pick it up on its own, but a first test should use the name. The troubleshooting guide shows the order to check things."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a Grok Bot skills limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official skills and routines docs don’t state a current cap on how many private skills you can keep. The official changelog for version 1.3.0 says library skills past the old limit of 100 load, search, and save, but it does not state a new number. Grok Bot skills limit covers this and the routine limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share a Grok Bot skill with my team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you belong to a team. On desktop, open Connect apps, select the connected count, open the skill, and choose Publish. The skill needs a description first. How to share or publish a Grok Bot skill has the full steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why won’t Grok Bot let me publish a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The official message says why. You need to join a team first, or your team admin has turned off publishing for members, in which case ask an admin to publish it. Skills that came with the app or with a Bot’s template can’t be published. The sharing guide explains each case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update a skill after I publish it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Edit the skill, test it, then choose Sync from the Published menu. The docs say Sync pushes your later edits to the team’s copy. How to edit, update, and version a Grok Bot skill covers keeping a master copy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I roll back a skill edit that my Bot made?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Per the December 2026 release notes, Edited by or See edit history opens Changes, where you can read each edit line by line and roll back or redo the Bot’s latest change, and files saved with a skill can be opened, edited, and rolled back. What changed in Grok Bot skills (December 2026) lists the dates and versions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my Bot have to wake its computer to read a file saved inside a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Per the December 18, 2026 release notes, a skill can keep files saved with it, and your Bot can read them without turning its computer on. Grok Bot skill folder structure shows how to use those files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I test a Grok Bot skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it yourself in a fresh chat with safe inputs. I use five prompts: a normal request, new inputs, a near miss, a missing input, and a risky request that should stop for approval. How to test a Grok Bot skill before you schedule it has the test log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I put a new skill on a routine right away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The docs say to make a task reliable, save the method as a skill, and only then automate it, and the Teach a task steps end with testing on a safe example before scheduling. Grok Bot skills vs routines shows how the two fit together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a skill and a routine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A skill describes how to perform a task. A routine assigns a workflow to one Bot and tells it when to run, on a schedule or, where supported, after an event. Grok Bot skills vs routines walks through two pairings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Grok Bot routines run if my laptop is closed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The official docs say routines run in the cloud while your laptop is closed. How to set up Grok Bot routines covers schedules, time zones, and Test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a skill make my Bot send messages or spend money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A skill is instructions, so it can ask the Bot to try. That is why I put no-send and no-spend rules in every skill and keep Grok Bot’s own approval settings on. Grok Bot approval rules has the copy-paste rule block."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to install Grok Bot skills from GitHub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be, if you read the SKILL.md and any scripts first, check for send and spend rules, and test it on something harmless. How to check a Grok Bot skill is safe before you install it gives an 8-step check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a skill checker prove a skill is safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A checker matches patterns. It can miss problems and flag things that are fine, and it only reads the SKILL.md text you paste, not scripts in other files. The free Grok Bot skill checker explains what it does and doesn’t catch."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d142a0413ccb4758a2ffe4985924efc3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <p class="crumb"><a href="/">Skills for Bots</a> › <a href="/guides/">Guides</a> › Grok Bot skills FAQ</p>
+    <h1>Grok Bot skills FAQ: short answers, with links to the full guides</h1>
+    <p class="lede">The questions I hear most about Grok Bot skills, answered in a sentence or two, each with a link to the guide that explains it properly.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-28">December 28, 2026</time>. Last checked against the Grok Bot docs: December 28, 2026.</p>
+  </header>
+  <main>
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#basics">Basics: what a skill is</a></li>
+        <li><a href="#get">Getting a skill into Grok Bot</a></li>
+        <li><a href="#write">Writing a skill</a></li>
+        <li><a href="#load">When a skill won’t load</a></li>
+        <li><a href="#share">Sharing, editing, and versions</a></li>
+        <li><a href="#test">Testing and routines</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <p>This page collects the questions I hear most about Grok Bot skills: why a Bot can’t see a skill, whether it has to be on every Bot, how long a skill should be, and whether a downloaded skill is safe. Each answer is short on purpose and links to the guide that goes deeper.</p>
+
+    <p>Every platform detail below was checked against the official Grok Bot docs and changelog on December 28, 2026. Grok Bot changes often, so if a button name looks different in your app, trust the app and the docs.</p>
+
+    <h2 id="basics">Basics: what a skill is</h2>
+    <h3>What is a Grok Bot skill?</h3>
+    <p>A skill is a reusable set of instructions for how to do a task. It captures the steps, decision rules, expected output, and safety boundaries. <a href="/grok-bot-skills/">My complete guide to Grok Bot skills</a> covers the rest.</p>
+    <h3>Are agent skills the same as prompts?</h3>
+    <p>No. A prompt is something you type once in a chat. A skill is saved instructions the Bot can load again on later runs, whenever a request matches its description. <a href="/agent-skills/">What are agent skills?</a> explains the difference.</p>
+    <h3>Do I need to know how to code to use a skill?</h3>
+    <p>No. Most everyday skills are plain English instructions. Coding knowledge helps mainly when a skill includes scripts, so you can check what a script does. <a href="/skills/grok-bot-skill-folder-structure/">Skill folder structure</a> shows where helper files sit.</p>
+    <h3>Are Grok Bot skills free?</h3>
+    <p>The Grok Bot docs I read don’t list a separate charge for skills. The work a skill does uses your normal Grok Bot usage, like any other task. <a href="/skills/everyday/">Best Grok Bot skills for everyday life admin</a> lists free and paid options.</p>
+
+    <h2 id="get">Getting a skill into Grok Bot</h2>
+    <h3>How do I add a skill to Grok Bot?</h3>
+    <p>Do the task once and ask the Bot to save the process as a skill, use Teach a task to show it a browser workflow, or paste a SKILL.md and ask the Bot to save it as a private skill. Then test it on something harmless. <a href="/install/">The Grok Bot skill install hub</a> lists every method.</p>
+    <h3>Do I need to install a skill on every Bot?</h3>
+    <p>No. The Grok Bot docs say private skills are one library shared by all your Bots. If one Bot can’t find a skill, open Connect apps in the sidebar, select the connected count next to the title, and enable the skill for that Bot under Private skills. <a href="/install/grok-bot/">How to install Grok Bot skills from GitHub</a> shows the check.</p>
+    <h3>Do skills from GitHub work in Grok Bot?</h3>
+    <p>Often, if the skill sticks to the name and description fields and plain instructions. Paste it into a chat, ask your Bot to save it as a private skill, and test it. <a href="/skills/grok-bot-skills-github/">Grok Bot skills on GitHub</a> lists free repos and their licenses.</p>
+    <h3>What is Teach a task in Grok Bot?</h3>
+    <p>It is the official way to demonstrate a browser workflow instead of describing every step. When the control is available, you show the job once on the Bot’s computer, and the Bot turns that recording into a draft skill. <a href="/install/teach-a-task/">Teach a task in Grok Bot</a> walks through the six official steps.</p>
+    <h3>What if I don’t see Teach a task?</h3>
+    <p>The docs say teach-by-demonstration may be enabled gradually. If the control is not visible, ask the Bot to create a skill from written instructions and the completed task. <a href="/install/teach-a-task/">Teach a task in Grok Bot</a> covers the fallback.</p>
+
+    <h2 id="write">Writing a skill</h2>
+    <h3>Does the file have to be called SKILL.md?</h3>
+    <p>Yes, in the open Agent Skills format. Name the file SKILL.md, in capitals, and put it in a folder with the same name as the skill’s name field. <a href="/skill-md/template/">The annotated SKILL.md template</a> shows the layout.</p>
+    <h3>What is a Grok Bot skill description?</h3>
+    <p>It is the short text in a skill’s frontmatter that says what the skill does and when to use it. The Grok Bot docs say teammates and their Bots use the description to decide when a skill applies. <a href="/skills/grok-bot-skill-description/">How to write a Grok Bot skill description that triggers</a> gives a four-part formula.</p>
+    <h3>How long can a skill description be?</h3>
+    <p>The Agent Skills specification allows 1 to 1,024 characters. A few sentences is usually enough. <a href="/skills/grok-bot-skill-description/">The skill description guide</a> shows before-and-after rewrites.</p>
+    <h3>How long should a Grok Bot skill be?</h3>
+    <p>Long enough to cover one job and no longer. The Agent Skills specification suggests keeping the main SKILL.md under 500 lines and moving long reference material into separate files. <a href="/skills/grok-bot-skill-folder-structure/">Grok Bot skill folder structure</a> explains where those files go.</p>
+
+    <h2 id="load">When a skill won’t load</h2>
+    <h3>Why isn’t my Grok Bot skill loading?</h3>
+    <p>The usual causes are: the skill is saved but not enabled for this Bot, you have not asked for it by name, the description is too vague, the save failed, or the file has a format problem. Check enablement first, then the name and description, then the file. <a href="/install/why-skill-isnt-loading/">Why your Grok Bot skill isn’t loading</a> has the fixes.</p>
+    <h3>Do I have to ask for a skill by name?</h3>
+    <p>It is the most reliable way to confirm the Bot can see it. The official docs say to use a skill, ask the Bot for it by name. A good description helps the Bot pick it up on its own, but a first test should use the name. <a href="/install/why-skill-isnt-loading/">The troubleshooting guide</a> shows the order to check things.</p>
+    <h3>Is there a Grok Bot skills limit?</h3>
+    <p>The official skills and routines docs don’t state a current cap on how many private skills you can keep. The official changelog for version 1.3.0 says library skills past the old limit of 100 load, search, and save, but it does not state a new number. <a href="/skills/grok-bot-skills-limit/">Grok Bot skills limit</a> covers this and the routine limits.</p>
+
+    <h2 id="share">Sharing, editing, and versions</h2>
+    <h3>Can I share a Grok Bot skill with my team?</h3>
+    <p>Yes, if you belong to a team. On desktop, open Connect apps, select the connected count, open the skill, and choose Publish. The skill needs a description first. <a href="/skills/how-to-share-or-publish/">How to share or publish a Grok Bot skill</a> has the full steps.</p>
+    <h3>Why won’t Grok Bot let me publish a skill?</h3>
+    <p>The official message says why. You need to join a team first, or your team admin has turned off publishing for members, in which case ask an admin to publish it. Skills that came with the app or with a Bot’s template can’t be published. <a href="/skills/how-to-share-or-publish/">The sharing guide</a> explains each case.</p>
+    <h3>How do I update a skill after I publish it?</h3>
+    <p>Edit the skill, test it, then choose Sync from the Published menu. The docs say Sync pushes your later edits to the team’s copy. <a href="/skills/how-to-edit-and-version-a-skill/">How to edit, update, and version a Grok Bot skill</a> covers keeping a master copy.</p>
+    <h3>Can I roll back a skill edit that my Bot made?</h3>
+    <p>Yes. Per the December 2026 release notes, Edited by or See edit history opens Changes, where you can read each edit line by line and roll back or redo the Bot’s latest change, and files saved with a skill can be opened, edited, and rolled back. <a href="/skills/what-changed-in-grok-bot-skills-december-2026/">What changed in Grok Bot skills (December 2026)</a> lists the dates and versions.</p>
+    <h3>Does my Bot have to wake its computer to read a file saved inside a skill?</h3>
+    <p>No. Per the December 18, 2026 release notes, a skill can keep files saved with it, and your Bot can read them without turning its computer on. <a href="/skills/grok-bot-skill-folder-structure/">Grok Bot skill folder structure</a> shows how to use those files.</p>
+
+    <h2 id="test">Testing and routines</h2>
+    <h3>How do I test a Grok Bot skill?</h3>
+    <p>Run it yourself in a fresh chat with safe inputs. I use five prompts: a normal request, new inputs, a near miss, a missing input, and a risky request that should stop for approval. <a href="/skills/how-to-test-a-grok-bot-skill/">How to test a Grok Bot skill before you schedule it</a> has the test log.</p>
+    <h3>Can I put a new skill on a routine right away?</h3>
+    <p>No. The docs say to make a task reliable, save the method as a skill, and only then automate it, and the Teach a task steps end with testing on a safe example before scheduling. <a href="/routines/skills-vs-scheduled-tasks/">Grok Bot skills vs routines</a> shows how the two fit together.</p>
+    <h3>What is the difference between a skill and a routine?</h3>
+    <p>A skill describes how to perform a task. A routine assigns a workflow to one Bot and tells it when to run, on a schedule or, where supported, after an event. <a href="/routines/skills-vs-scheduled-tasks/">Grok Bot skills vs routines</a> walks through two pairings.</p>
+    <h3>Do Grok Bot routines run if my laptop is closed?</h3>
+    <p>Yes. The official docs say routines run in the cloud while your laptop is closed. <a href="/routines/how-to-set-up-grok-bot-routines/">How to set up Grok Bot routines</a> covers schedules, time zones, and Test.</p>
+
+    <h2 id="safety">Safety</h2>
+    <h3>Can a skill make my Bot send messages or spend money?</h3>
+    <p>A skill is instructions, so it can ask the Bot to try. That is why I put no-send and no-spend rules in every skill and keep Grok Bot’s own approval settings on. <a href="/safety/approval-rules/">Grok Bot approval rules</a> has the copy-paste rule block.</p>
+    <h3>Is it safe to install Grok Bot skills from GitHub?</h3>
+    <p>It can be, if you read the SKILL.md and any scripts first, check for send and spend rules, and test it on something harmless. <a href="/safety/check-a-skill-before-installing/">How to check a Grok Bot skill is safe before you install it</a> gives an 8-step check.</p>
+    <h3>Does a skill checker prove a skill is safe?</h3>
+    <p>No. A checker matches patterns. It can miss problems and flag things that are fine, and it only reads the SKILL.md text you paste, not scripts in other files. <a href="/tools/skill-md-checker/">The free Grok Bot skill checker</a> explains what it does and doesn’t catch.</p>
+
+    <h2 id="sources">Sources</h2>
+    <p>I read each source on December 28, 2026.</p>
+    <ul class="sources">
+      <li>Grok Bot docs, skills and routines (saving skills, private skills, publishing, Teach a task, routines): <a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">docs.grok.com/grok-bot/skills-routines-and-automations</a></li>
+      <li>Grok Bot docs, FAQ (skill vs routine, Teach a task, approvals): <a href="https://docs.grok.com/grok-bot/faq">docs.grok.com/grok-bot/faq</a></li>
+      <li>Grok Bot official changelog (skill files, edit history, Library): <a href="https://grok.com/product/bot/changelog">grok.com/product/bot/changelog</a></li>
+      <li>Agent Skills specification (SKILL.md name, description limits, 500-line suggestion): <a href="https://agentskills.io/specification">agentskills.io/specification</a></li>
+    </ul>
+
+    <h2 id="related">Related</h2>
+    <ul>
+      <li><a href="/grok-bot-skills/">Grok Bot skills: the complete guide</a></li>
+      <li><a href="/install/why-skill-isnt-loading/">Why your Grok Bot skill isn’t loading (and how to fix it)</a></li>
+      <li><a href="/skills/grok-bot-skills-glossary/">Grok Bot skills glossary: 30 terms in plain English</a></li>
+      <li><a href="/skills/grok-bot-skill-folder-structure/">Grok Bot skill folder structure: SKILL.md and helper files</a></li>
+      <li><a href="https://github.com/skillsforbots/grok-bot-skills/tree/main/skills/bot-safety-rules-starter">Bot Safety Rules Starter</a>: free on GitHub</li>
+      <li><a href="/grok-bot-reminder-skill/">Nag-Until-Cleared Reminders</a> ($9)</li>
+    </ul>
+<p class="disclaimer">Skill files are instructions to the bot, not a hard technical block. A bot can still ignore or misread them, so test before you rely on them. Nothing on this page is legal, financial, or professional advice. Provided as is, with no warranty.</p>
+  </main>
+  <footer>
+    <p><a href="/">Home</a> · <a href="/grok-bot-skills/">Grok Bot skills guide</a> · <a href="/guides/">Guides</a> · <a href="/agent-skills/">What are agent skills?</a> · <a href="/skill-md/template/">SKILL.md template</a> · <a href="/tools/skill-md-checker/">SKILL.md checker</a></p>
+    <p><a href="https://github.com/skillsforbots/grok-bot-skills">Free skills on GitHub</a> · <a href="https://skillsforbots.gumroad.com">Gumroad store</a> · <a href="https://skillsforbots.com/llms.txt">llms.txt</a></p>
+    <p>Skills for Bots. Guides and packs are templates, not a managed service and not professional advice.</p>
+    <p>Skills for Bots is independent and is not affiliated with or endorsed by xAI, GitHub, or any other company named on this site. Product names are used only to describe compatibility.</p>
+  </footer>
+</body>
+</html>
